@@ -11,6 +11,8 @@
   const action = byId('bookEstimate');
   const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
   const customFrom = 4;
+  const minimumFare = 40;
+  const depositAmount = 20;
 
   function refresh() {
     const es = document.documentElement.lang === 'es';
@@ -29,6 +31,11 @@
     const byRequest = group || (!pickup && destination !== 'Red Hook');
     const custom = byRequest || addressNeeded || free === count;
     const canEstimate = validCount && validFree && !custom;
+    // Use the full trip fare before discount. Free children count for group size only.
+    const paying = count - free;
+    const subtotal = canEstimate ? price * paying : 0;
+    const eligible = canEstimate && subtotal >= minimumFare;
+    const discount = deposit && eligible && deposit.value === 'yes';
     // Keep the route selection, but remove price labels when no fixed rate applies.
     for (const option of area.options) {
       const name = option.text.split(' — ')[0];
@@ -42,12 +49,10 @@
     byId('areaLabel').textContent = pickup ? t('Destination', 'Destino') : t('Pickup area', 'Zona de recogida');
     total.classList.toggle('needs-quote', !canEstimate);
     if (deposit) {
-      byId('depositOptions').hidden = !canEstimate;
-      byId('depositPanel').hidden = !canEstimate;
-      if (!canEstimate) {
-        deposit.value = 'no';
-        byId('depositAirport').value = '';
-      }
+      byId('depositOptions').hidden = !eligible;
+      if (!eligible) deposit.value = 'no';
+      byId('depositPanel').hidden = !discount;
+      if (!discount) byId('depositAirport').value = '';
     }
     let message = t('Hi Top Dog! ', '¡Hola Top Dog! ') + trip + '. ';
     if (!validCount || (!validFree && !group)) {
@@ -69,15 +74,31 @@
                : t('Text us your trip details for a quote.', 'Envíenos los detalles de su viaje para una cotización.'));
       message += t('Please send a custom quote. ', 'Solicito una cotización personalizada. ');
     } else {
-      const paying = count - free;
-      const discount = deposit && deposit.value === 'yes';
-      const subtotal = price * paying;
-      const amount = money(discount ? subtotal * 0.9 : subtotal);
+      const savings = discount ? Math.round(subtotal * 100 * 0.10) / 100 : 0;
+      const amount = money(subtotal - savings);
       total.textContent = amount;
-      note.textContent = trip + ' · ' + paying + ' × ' + money(price) +
-        (free ? ' + ' + free + t(' under 7 free', ' menores de 7 gratis') : '') +
-        (discount ? ' = ' + money(subtotal) + t(' before 10% off', ' antes del 10% de descuento') : '');
-      message += t('Estimate: ', 'Estimado: ') + amount + (discount ? t(' with 10% deposit discount', ' con descuento del 10% por depósito') : '') + '. ';
+      let details = trip + ' · ' + paying + ' × ' + money(price) +
+        (free ? ' + ' + free + t(' under 7 free', ' menores de 7 gratis') : '');
+      if (discount) {
+        const balance = money(subtotal - savings - depositAmount);
+        details += ' = ' + money(subtotal) +
+          t('\nYou save 10% (', '\nAhorro del 10% (') + money(savings) + ')' +
+          t('\nDiscounted total ', '\nTotal con descuento ') + amount +
+          t('\nDeposit now ', '\nDepósito ahora ') + money(depositAmount) +
+          t('\nBalance after deposit ', '\nSaldo después del depósito ') + balance;
+        message += t('I’d like the $20 deposit option. Estimated total after 10% off: ',
+                     'Me interesa el depósito de $20. Total estimado con el 10% de descuento: ') +
+          amount + t('. Balance after deposit: ', '. Saldo después del depósito: ') + balance + '. ';
+      } else {
+        if (deposit) {
+          details += eligible
+            ? t('\nNo deposit selected. ', '\nSin depósito seleccionado. ')
+            : t('\nNo deposit or discount on fares under $40. ', '\nLas tarifas menores de $40 no llevan depósito ni descuento. ');
+          details += t('$0 due now. Balance ', 'Nada que pagar ahora. Saldo ') + amount + '.';
+        }
+        message += t('Estimate: ', 'Estimado: ') + amount + '. ';
+      }
+      note.textContent = details;
     }
     message += t('Date/time:   Flight:   Bags:   Exact address: ', 'Fecha/hora:   Vuelo:   Maletas:   Dirección exacta: ');
     action.hidden = false;
