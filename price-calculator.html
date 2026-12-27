@@ -23,7 +23,7 @@
 #estimateTotal.needs-quote, #total.needs-quote { font-size:clamp(1.45rem,4vw,2.2rem); line-height:1.15; overflow-wrap:anywhere }
 </style>
 <style>*{box-sizing:border-box}input,select{min-height:44px;font-size:16px;padding:8px}#bookEstimate{display:inline-block;margin:14px 0 6px;color:#075a70;font-weight:bold}.box{margin-bottom:65px}#details{line-height:1.5}</style>
-<link rel="stylesheet" href="island.css">
+<link rel="stylesheet" href="island.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,7 +99,18 @@
 <section class="td-calc-page"><div class="box">
 <h1 data-en="STT airport fare calculator" data-es="Calculadora de tarifas del aeropuerto STT">STT airport fare calculator</h1>
 <p data-en="Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free. Red Hook is $22 per person each way for groups of 1 to 3." data-es="Los grupos de 4 o más necesitan una cotización personalizada para traslados desde o hacia el aeropuerto. Cuente a todos, incluidos los menores de 7 años que viajan gratis. Para grupos de 1 a 3, la tarifa de Red Hook es de $22 por persona por trayecto.">Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free. Red Hook is $22 per person each way for groups of 1 to 3.</p>
-<div class="field"><label for="airportDirection" data-en="Airport trip" data-es="Viaje al aeropuerto">Airport trip</label><select id="airportDirection"><option value="pickup" data-en="Pickup from STT" data-es="Recogida en STT">Pickup from STT</option><option value="dropoff" data-en="Drop-off at STT" data-es="Traslado a STT">Drop-off at STT</option></select></div>
+<fieldset class="airport-trip">
+  <legend data-en="Trip type" data-es="Tipo de viaje">Trip type</legend>
+  <label><input type="radio" name="tripType" value="oneway" checked><span data-en="One way" data-es="Solo ida">One way</span></label>
+  <label><input type="radio" name="tripType" value="roundtrip"><span data-en="Round trip" data-es="Ida y vuelta">Round trip</span></label>
+</fieldset>
+<div class="field">
+  <label for="airportDirection" id="directionLabel">Direction</label>
+  <select id="airportDirection">
+    <option value="pickup" data-en="From the airport (STT)" data-es="Desde el aeropuerto (STT)">From the airport (STT)</option>
+    <option value="dropoff" data-en="To the airport (STT)" data-es="Hacia el aeropuerto (STT)">To the airport (STT)</option>
+  </select>
+</div>
               <div class="field"><label id="areaLabel" for="destination">Destination</label><select id="destination">
 <option value="25">Sapphire / Margaritaville — $25</option>
 <option value="22">Red Hook — $22</option>
@@ -137,7 +148,7 @@
 </footer>
 <nav class="td-dock" aria-label="Quick contact"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text us</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="">Call</span></a><a href="https://wa.me/17867199870">WhatsApp</a></nav>
 <script src="coast.js" defer></script>
-<script src="airport-quote.js?v=3"></script>
+<script src="airport-quote.js?v=4"></script>
 <script>
 let currentLanguage='en';
 function setLanguage(lang){

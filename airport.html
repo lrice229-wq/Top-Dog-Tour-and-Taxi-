@@ -22,7 +22,7 @@
 #estimateTotal.needs-quote, #total.needs-quote { font-size:clamp(1.45rem,4vw,2.2rem); line-height:1.15; overflow-wrap:anywhere }
 </style>
 <style>.form-grid > * { min-width:0 } .quote-total { color:#075a70 } #bookEstimate { margin-top:16px } #breakdown { overflow-wrap:anywhere; white-space:pre-line } .section-note a{color:#075a70;text-decoration:underline}</style>
-<link rel="stylesheet" href="island.css">
+<link rel="stylesheet" href="island.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -135,7 +135,18 @@
  </div></section><div class="td-content"><section><div class="container"><h2 data-en="Estimate your airport ride" data-es="Calcule su traslado">Estimate your airport ride</h2>
 <p class="section-note" data-en="Count everyone, including children under 7 who ride free. Listed prices are per person for groups of 1 to 3." data-es="Cuente a todos, incluidos los menores de 7 años que viajan gratis. Los precios son por persona para grupos de 1 a 3.">Count everyone, including children under 7 who ride free. Listed prices are per person for groups of 1 to 3.</p>
 <div class="form-grid"><div class="card">
-<div class="field"><label for="airportDirection" data-en="Airport trip" data-es="Viaje al aeropuerto">Airport trip</label><select id="airportDirection"><option value="pickup" data-en="Pickup from STT" data-es="Recogida en STT">Pickup from STT</option><option value="dropoff" data-en="Drop-off at STT" data-es="Traslado a STT">Drop-off at STT</option></select></div>
+<fieldset class="airport-trip">
+  <legend data-en="Trip type" data-es="Tipo de viaje">Trip type</legend>
+  <label><input type="radio" name="tripType" value="oneway" checked><span data-en="One way" data-es="Solo ida">One way</span></label>
+  <label><input type="radio" name="tripType" value="roundtrip"><span data-en="Round trip" data-es="Ida y vuelta">Round trip</span></label>
+</fieldset>
+<div class="field">
+  <label for="airportDirection" id="directionLabel">Direction</label>
+  <select id="airportDirection">
+    <option value="pickup" data-en="From the airport (STT)" data-es="Desde el aeropuerto (STT)">From the airport (STT)</option>
+    <option value="dropoff" data-en="To the airport (STT)" data-es="Hacia el aeropuerto (STT)">To the airport (STT)</option>
+  </select>
+</div>
               <div class="field"><label id="areaLabel" for="airportZone">Destination</label><select id="airportZone"><option value="12">Crown Bay — $12</option><option value="15">Havensight — $15</option><option value="15">Blackbeard’s Castle — $15</option><option value="18">Marriott / Frenchman’s Reef — $18</option><option value="20">Bolongo — $20</option><option value="22">Red Hook — $22</option><option value="25">Sapphire / Margaritaville — $25</option><option value="25">Ritz / Secret Harbour — $25</option><option value="25">Magens / Peterborg — $25</option><option value="30">West End / Mountain Top — $30</option><option value="ask">Airbnb / villa not listed — custom/ask</option><option value="ask">Not sure of area? Ask us — custom/ask</option></select></div>
               <div class="field"><label for="airportPeople" data-en="Total passengers" data-es="Total de pasajeros">Total passengers</label><input id="airportPeople" type="number" min="1" value="2" inputmode="numeric" required></div>
               <div class="field"><label for="airportChildren" data-en="Children under 7 in group" data-es="De ellos, menores de 7">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
@@ -190,6 +201,6 @@ function showSlide(i){slides.forEach(x=>x.classList.remove('active'));dots.forEa
 setInterval(()=>{if(slides.length){s=(s+1)%slides.length;showSlide(s)}},3500);
 
 </script>
-<script src="airport-quote.js?v=3"></script>
+<script src="airport-quote.js?v=4"></script>
 </body>
 </html>

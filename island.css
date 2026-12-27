@@ -121,6 +121,12 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
 .td-page .calculator-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
 .td-page .form-card,.td-page .result-card,.td-calc-page .box{padding:30px;background:#fffdf9;border:1px solid #e9dfca;border-radius:16px;min-width:0}
 .td-page .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.airport-trip{grid-column:1/-1;border:0;margin:0 0 12px;padding:0;min-width:0;display:flex;gap:8px;flex-wrap:wrap}
+.airport-trip legend{font-size:15px;font-weight:700;padding:0;margin-bottom:6px}
+.td-page .airport-trip label{display:flex;flex:1 1 auto;justify-content:center;align-items:center;gap:6px;margin:0;min-height:46px;border:1px solid #98b5ad;border-radius:10px;cursor:pointer}
+.td-page .airport-trip label:has(:checked){background:var(--td-water);border-color:var(--td-teal)}
+.td-page .airport-trip input{width:16px;height:16px;min-height:0;margin:0;padding:0;accent-color:var(--td-teal)}
+#estimateNote,.td-page-airport #breakdown,.td-page-price-calculator #details{white-space:pre-line}
 .td-page .field{min-width:0}
 .td-page label{display:block;font-weight:700;color:var(--td-ink);margin:0 0 6px;font-size:15px}
 .td-page :is(input,select){max-width:100%;min-width:0;padding:12px;width:100%;background:white;border:1px solid #98b5ad;border-radius:8px;font:400 16px/1.35 var(--td-type);color:var(--td-ink);min-height:49px}

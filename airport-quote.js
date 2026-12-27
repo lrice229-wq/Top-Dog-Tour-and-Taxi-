@@ -1,6 +1,7 @@
 // All airport estimators use total passengers for the quote threshold.
 (() => {
   const byId = id => document.getElementById(id);
+  const tripTypes = document.querySelectorAll('input[name="tripType"]');
   const direction = byId('airportDirection');
   const area = byId('airportZone') || byId('destination');
   const people = byId('airportPeople') || byId('people');
@@ -19,6 +20,7 @@
     const t = (en, sp) => es ? sp : en;
     const count = people.valueAsNumber;
     const free = children.valueAsNumber;
+    const roundTrip = document.querySelector('input[name="tripType"]:checked').value === 'roundtrip';
     const pickup = direction.value === 'pickup';
     const selected = area.options[area.selectedIndex];
     const destination = selected.text.split(' — ')[0];
@@ -27,25 +29,27 @@
     const group = count >= customFrom;
     const validCount = Number.isSafeInteger(count) && count > 0;
     const validFree = Number.isSafeInteger(free) && free >= 0 && free <= count;
-    // Red Hook has a confirmed return fare. Other drop-offs need an individual quote.
-    const byRequest = group || (!pickup && destination !== 'Red Hook');
-    const custom = byRequest || addressNeeded || free === count;
+    const custom = group || addressNeeded || free === count;
     const canEstimate = validCount && validFree && !custom;
     // Use the full trip fare before discount. Free children count for group size only.
     const paying = count - free;
-    const subtotal = canEstimate ? price * paying : 0;
+    const oneWay = canEstimate ? price * paying : 0;
+    const subtotal = oneWay * (roundTrip ? 2 : 1);
     const eligible = canEstimate && subtotal >= minimumFare;
     const discount = deposit && eligible && deposit.value === 'yes';
-    // Keep the route selection, but remove price labels when no fixed rate applies.
+    // Show the price in the breakdown so long place names fit on phones.
     for (const option of area.options) {
       const name = option.text.split(' — ')[0];
-      const label = group ? name : (!pickup && name !== 'Red Hook')
-        ? name + t(' — by request', ' — por consulta') : option.text;
-      if (option.label !== label) option.label = label;
+      if (option.label !== name) option.label = name;
     }
     const areaName = addressNeeded ? t('address to confirm', 'dirección por confirmar') : destination;
-    const trip = pickup ? t('STT pickup to ', 'Recogida en STT hacia ') + areaName
-                        : t('STT drop-off from ', 'Traslado a STT desde ') + areaName;
+    const airport = t('STT airport', 'Aeropuerto STT');
+    const from = pickup ? airport : areaName;
+    const to = pickup ? areaName : airport;
+    const route = from + ' → ' + to + (roundTrip ? ' → ' + from : '');
+    const type = roundTrip ? t('Round trip', 'Ida y vuelta') : t('One way', 'Solo ida');
+    const trip = type + ' · ' + route;
+    byId('directionLabel').textContent = roundTrip ? t('First ride', 'Primer trayecto') : t('Direction', 'Dirección');
     byId('areaLabel').textContent = pickup ? t('Destination', 'Destino') : t('Pickup area', 'Zona de recogida');
     total.classList.toggle('needs-quote', !canEstimate);
     if (deposit) {
@@ -77,11 +81,14 @@
       const savings = discount ? Math.round(subtotal * 100 * 0.10) / 100 : 0;
       const amount = money(subtotal - savings);
       total.textContent = amount;
-      let details = trip + ' · ' + paying + ' × ' + money(price) +
+      const passengers = count + (count === 1 ? t(' passenger', ' pasajero') : t(' passengers', ' pasajeros'));
+      let details = type + ' · ' + passengers + '\n' + route + '\n' +
+        paying + ' × ' + money(price) +
         (free ? ' + ' + free + t(' under 7 free', ' menores de 7 gratis') : '');
+      if (roundTrip) details += ' = ' + money(oneWay) + t(' each way', ' por trayecto');
       if (discount) {
         const balance = money(subtotal - savings - depositAmount);
-        details += ' = ' + money(subtotal) +
+        details += (roundTrip ? t('\nRound trip ', '\nIda y vuelta ') : ' = ') + money(subtotal) +
           t('\nYou save 10% (', '\nAhorro del 10% (') + money(savings) + ')' +
           t('\nDiscounted total ', '\nTotal con descuento ') + amount +
           t('\nDeposit now ', '\nDepósito ahora ') + money(depositAmount) +
@@ -100,12 +107,14 @@
       }
       note.textContent = details;
     }
-    message += t('Date/time:   Flight:   Bags:   Exact address: ', 'Fecha/hora:   Vuelo:   Maletas:   Dirección exacta: ');
+    if (roundTrip) message += t('First ride date/time:   Return date/time:   ', 'Fecha/hora de ida:   Fecha/hora de regreso:   ');
+    else message += t('Date/time:   ', 'Fecha/hora:   ');
+    message += t('Flight:   Bags:   Exact address: ', 'Vuelo:   Maletas:   Dirección exacta: ');
     action.hidden = false;
     action.textContent = custom ? t('Text for a custom quote', 'Pedir cotización por SMS') : t('Text this trip for a quote', 'Consultar viaje por SMS');
     action.href = 'sms:+17867199870?body=' + encodeURIComponent(message);
   }
-  for (const control of [area, people, children, direction, deposit].filter(Boolean)) {
+  for (const control of [...tripTypes, area, people, children, direction, deposit].filter(Boolean)) {
     control.addEventListener('input', refresh);
     control.addEventListener('change', refresh);
   }

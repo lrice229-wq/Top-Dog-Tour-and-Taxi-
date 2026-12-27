@@ -18,7 +18,7 @@
 <link rel="icon" href="logo-mark.webp" type="image/webp">
 <link rel="preload" as="image" href="st-thomas-bay.webp" imagesrcset="st-thomas-bay-small.webp 680w, st-thomas-bay.webp 1200w" imagesizes="(max-width: 760px) 100vw, 50vw">
 
-<link rel="stylesheet" href="island.css">
+<link rel="stylesheet" href="island.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -278,7 +278,18 @@
  <div class="calculator-grid">
           <div class="form-card">
             <div class="field-grid">
-              <div class="field"><label for="airportDirection" data-en="Airport trip" data-es="Viaje al aeropuerto">Airport trip</label><select id="airportDirection"><option value="pickup" data-en="Pickup from STT" data-es="Recogida en STT">Pickup from STT</option><option value="dropoff" data-en="Drop-off at STT" data-es="Traslado a STT">Drop-off at STT</option></select></div>
+              <fieldset class="airport-trip">
+                <legend data-en="Trip type" data-es="Tipo de viaje">Trip type</legend>
+                <label><input type="radio" name="tripType" value="oneway" checked><span data-en="One way" data-es="Solo ida">One way</span></label>
+                <label><input type="radio" name="tripType" value="roundtrip"><span data-en="Round trip" data-es="Ida y vuelta">Round trip</span></label>
+              </fieldset>
+              <div class="field">
+                <label for="airportDirection" id="directionLabel">Direction</label>
+                <select id="airportDirection">
+                  <option value="pickup" data-en="From the airport (STT)" data-es="Desde el aeropuerto (STT)">From the airport (STT)</option>
+                  <option value="dropoff" data-en="To the airport (STT)" data-es="Hacia el aeropuerto (STT)">To the airport (STT)</option>
+                </select>
+              </div>
               <div class="field"><label id="areaLabel" for="airportZone">Destination</label><select id="airportZone">
                   <option value="12">Crown Bay — $12 per person</option>
                   <option value="15">Havensight — $15 per person</option>
@@ -331,7 +342,7 @@
 </footer>
 <nav class="td-dock" aria-label="Quick contact"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text us</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="">Call</span></a><a href="https://wa.me/17867199870">WhatsApp</a></nav>
 <script src="coast.js" defer></script>
-<script src="airport-quote.js?v=3"></script>
+<script src="airport-quote.js?v=4"></script>
 <script>
 let currentLanguage='en';
 function setLanguage(lang){
