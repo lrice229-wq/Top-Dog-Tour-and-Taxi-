@@ -25,13 +25,15 @@
     const group = count >= customFrom;
     const validCount = Number.isSafeInteger(count) && count > 0;
     const validFree = Number.isSafeInteger(free) && free >= 0 && free <= count;
-    const byRequest = group || !pickup;
+    // Red Hook has a confirmed return fare. Other drop-offs need an individual quote.
+    const byRequest = group || (!pickup && destination !== 'Red Hook');
     const custom = byRequest || addressNeeded || free === count;
     const canEstimate = validCount && validFree && !custom;
     // Keep the route selection, but remove price labels when no fixed rate applies.
     for (const option of area.options) {
       const name = option.text.split(' — ')[0];
-      const label = byRequest ? name : option.text;
+      const label = group ? name : (!pickup && name !== 'Red Hook')
+        ? name + t(' — by request', ' — por consulta') : option.text;
       if (option.label !== label) option.label = label;
     }
     const areaName = addressNeeded ? t('address to confirm', 'dirección por confirmar') : destination;
