@@ -59,7 +59,7 @@
       if (!discount) byId('depositAirport').value = '';
     }
     let message = t('Hi Top Dog! ', '¡Hola Top Dog! ') + trip + '. ';
-    if (!validCount || (!validFree && !group)) {
+    if (!validCount || !validFree) {
       total.textContent = t('Check group size', 'Revise el grupo');
       note.textContent = !validCount
         ? t('Enter the total number of passengers, including children.', 'Indique el número total de pasajeros, incluidos los niños.')
@@ -91,7 +91,7 @@
         details += (roundTrip ? t('\nRound trip ', '\nIda y vuelta ') : ' = ') + money(subtotal) +
           t('\nYou save 10% (', '\nAhorro del 10% (') + money(savings) + ')' +
           t('\nDiscounted total ', '\nTotal con descuento ') + amount +
-          t('\nDeposit now ', '\nDepósito ahora ') + money(depositAmount) +
+          t('\nDeposit after confirmation ', '\nDepósito tras la confirmación ') + money(depositAmount) +
           t('\nBalance after deposit ', '\nSaldo después del depósito ') + balance;
         message += t('I’d like the $20 deposit option. Estimated total after 10% off: ',
                      'Me interesa el depósito de $20. Total estimado con el 10% de descuento: ') +

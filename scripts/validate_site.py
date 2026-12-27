@@ -2,11 +2,13 @@
 """Validate the static site's SEO metadata, structured data, and local links."""
 
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 
@@ -47,9 +49,9 @@ class PageParser(HTMLParser):
         for attribute in ("href", "src"):
             reference = attributes.get(attribute)
             if reference and not reference.startswith(
-                ("#", "http://", "https://", "tel:", "mailto:", "sms:", "data:")
+                ("http://", "https://", "tel:", "mailto:", "sms:", "data:")
             ):
-                self.local_refs.append(reference.split("#", 1)[0].split("?", 1)[0])
+                self.local_refs.append(reference)
 
 
 def validate_page(path: Path) -> list[str]:
@@ -77,8 +79,21 @@ def validate_page(path: Path) -> list[str]:
         errors.append(f"{path.name}: duplicate IDs: {', '.join(duplicates)}")
 
     for reference in parser.local_refs:
-        if reference and not (ROOT / reference).exists():
+        url = urlsplit(reference)
+        target = ROOT / url.path.lstrip("/") if url.path else path
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.is_file():
             errors.append(f"{path.name}: missing local target {reference}")
+        elif url.fragment and target.suffix == ".html":
+            if target == path:
+                ids = parser.ids
+            else:
+                linked_page = PageParser()
+                linked_page.feed(target.read_text(encoding="utf-8"))
+                ids = linked_page.ids
+            if url.fragment not in ids:
+                errors.append(f"{path.name}: missing anchor {reference}")
 
     for block in re.findall(
         r'<script\s+type=["\']application/ld\+json["\']>(.*?)</script>', source, re.DOTALL
@@ -91,6 +106,40 @@ def validate_page(path: Path) -> list[str]:
     if "<<<<<<<" in source or ">>>>>>>" in source:
         errors.append(f"{path.name}: unresolved merge-conflict marker")
 
+    return errors
+
+
+def validate_airport_fares() -> list[str]:
+    """Check that the visible price list and all three calculators agree."""
+    errors = []
+    source = (ROOT / "airport.html").read_text(encoding="utf-8")
+    table = re.search(r'<table class="td-fares">(.*?)</table>', source, re.DOTALL)
+    if not table:
+        return ["airport.html: missing airport fare table"]
+    fares = {}
+    for row in re.findall(r'<tr>(.*?)</tr>', table[1], re.DOTALL):
+        if '<th scope="row">' not in row:
+            continue
+        name = unescape(re.sub(r"<[^>]+>", "", row.split("</th>")[0]).strip())
+        prices = [int(value) for value in re.findall(r"<td>\$(\d+)</td>", row)]
+        if len(prices) != 3 or prices != [prices[0], 2 * prices[0], 4 * prices[0]]:
+            errors.append(f"airport.html: check one-way and round-trip fares for {name}")
+            continue
+        if name in fares:
+            errors.append(f"airport.html: duplicate fare for {name}")
+        fares[name] = prices[0]
+    if not fares:
+        return errors + ["airport.html: no fare rows found"]
+    for page in ("index.html", "price-calculator.html", "airport.html"):
+        source = (ROOT / page).read_text(encoding="utf-8")
+        menu = re.search(r'<select id="(?:airportZone|destination)"[^>]*>(.*?)</select>', source, re.DOTALL)
+        if not menu:
+            errors.append(f"{page}: missing airport destinations")
+            continue
+        options = re.findall(r'<option value="(\d+)"[^>]*>([^<]+)</option>', menu[1])
+        rates = {unescape(text.split(" — ")[0]): int(price) for price, text in options}
+        if rates != fares or len(options) != len(fares):
+            errors.append(f"{page}: airport destinations or rates differ from the fare table")
     return errors
 
 
@@ -118,6 +167,7 @@ def main() -> int:
     errors: list[str] = []
     for page in sorted(ROOT.glob("*.html")):
         errors.extend(validate_page(page))
+    errors.extend(validate_airport_fares())
     errors.extend(validate_sitemap())
 
     if errors:

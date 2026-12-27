@@ -300,3 +300,47 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
  .td-page .td-dock a{font-size:14px}
  .td-album figcaption{display:none}
 }
+
+/* Direct links to the trip planners and route prices */
+#depositPanel select + button, #tour-deposit select + button{margin-top:14px}
+.td-ride-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:12px 0}
+.td-page .td-ride-links a{display:flex;align-items:center;min-height:44px;color:var(--td-teal);font-size:15px;font-weight:700;text-underline-offset:4px}
+.td-ride-links a:hover{color:var(--td-coral)}
+.td-ride-links+.td-benefits{margin-top:10px}
+.td-family{grid-column:1/-1;font-size:15px;line-height:1.45;margin:0 0 16px;padding:0 0 0 12px;border-left:3px solid var(--td-mango);color:var(--td-text)}
+.field-grid .td-family{margin:0}
+.td-updated{font-size:14px;color:var(--td-text);margin:12px 0 26px}
+#localResult{align-self:start}
+#localResult #breakdown{white-space:pre-line}
+#localResult:focus-visible{outline:3px solid var(--td-coral);outline-offset:4px}
+#localResult .estimate-total{display:block;font-size:clamp(32px,4vw,48px)}
+.td-page-local-rides .form-grid{margin-top:12px}
+.td-fares{width:100%;border-spacing:0;font-variant-numeric:tabular-nums;text-align:right;line-height:1.35;border-radius:14px;overflow:hidden;background:white}
+.td-fares caption{text-align:left;font-weight:700;padding:4px 0 12px}
+.td-fares :is(th,td){padding:14px 18px}
+.td-fares thead{color:white;background:var(--td-dark)}
+.td-fares small{display:block;font-size:.92em;color:var(--td-water);font-weight:400}
+.td-fares :is(th,td):first-child{text-align:left;width:40%}
+.td-fares tbody tr:nth-child(even){background:#e7f4ef}
+.td-fares td{font-weight:700}
+.td-fares a{text-underline-offset:3px}
+.td-page-about .td-content .td-line{margin-right:15px}
+@media(max-width:760px){
+ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .td-family{font-size:14px}
+ .td-page .td-mast .td-actions{gap:8px}
+ .td-mast .td-ride-links{gap:0 16px;margin:8px 0}
+ .td-ride-links+.td-benefits{margin-top:6px}
+ .td-fares{font-size:14px}
+ .td-fares :is(th,td){padding:10px 5px;overflow-wrap:anywhere}
+ .td-fares :is(th,td):first-child{width:37%;padding-left:9px}
+ .td-fares :is(th,td):last-child{padding-right:9px}
+ .td-fares thead th{vertical-align:bottom}
+ .td-fares tbody th{font-weight:400}
+ .td-fares{table-layout:fixed}
+}
+@media(max-width:520px){
+ .td-mast .td-actions .td-button{flex:1 1 100%}
+ .td-fares :is(th,td){padding:10px 4px}
+ .td-fares thead{font-size:13px}
+}
