@@ -35,6 +35,7 @@
       "image": "https://topdogtourandtaxi.com/st-thomas-bay.webp",
       "telephone": "+1-786-719-9870",
       "email": "topdogtaxiandtoursstt@gmail.com",
+      "paymentAccepted": "Cash, Venmo, Cash App, PayPal, Apple Pay",
       "areaServed": {
         "@type": "Place",
         "name": "St. Thomas, U.S. Virgin Islands"
@@ -225,7 +226,7 @@
    <nav class="td-desktop" aria-label="Main navigation"><a href="airport.html">Airport</a><a href="cruise-pickup.html">Cruise pickup</a><a href="weekly-rates.html">Daily &amp; weekly rates</a>
      <details><summary>Explore <svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="td-drop"><a href="local-rides.html">Local rides</a><a href="tours.html">Island tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="price-calculator.html">Airport fare calculator</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a></div></details>
    </nav>
-   
+   <div class="td-languages" role="group" aria-label="Language"><button id="btnEn" type="button" lang="en" aria-label="English" aria-pressed="true" class="active" onclick="setLanguage('en')">EN</button><button id="btnEs" type="button" lang="es" aria-label="Español" aria-pressed="false" onclick="setLanguage('es')">ES</button></div>
    <a class="td-call" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span>786-719-9870</span></a>
    <details class="td-mobile"><summary aria-label="Menu"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary>
     <nav class="td-drop" aria-label="Mobile navigation"><a href="/">Home</a><a href="airport.html">Airport</a><a href="cruise-pickup.html">Cruise pickup</a><a href="weekly-rates.html">Daily &amp; weekly rates</a><a href="local-rides.html">Local rides</a><a href="tours.html">Island tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="price-calculator.html">Airport fare calculator</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a><a href="https://wa.me/17867199870">WhatsApp</a><a href="https://calendar.app.google/QhGbrGE2vqHfdK3t5">Booking calendar</a></nav>
@@ -272,12 +273,12 @@
  </div>
  <div class="td-other"><a class="td-line" href="local-rides.html"><span class="">Local taxi rides</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="td-line" href="grocery.html"><span class="">Groceries &amp; delivery</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="td-line" href="shore-fishing.html"><span class="">Shore fishing</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
  </div></section><section id="rates" class="td-estimator td-section" aria-labelledby="rates-title"><div class="td-wrap">
- <div class="td-row"><h2 class="td-heading" id="rates-title">Estimate your airport fare</h2><a class="td-line" href="airport.html"><span class="">Airport fares &amp; deposits</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
- <p>Count everyone, including children under 7 who ride free. Airport pickups and drop-offs for 4 or more passengers need a custom quote.</p>
+ <div class="td-row"><h2 class="td-heading" id="rates-title" data-en="Estimate your airport fare" data-es="Calcule su tarifa de aeropuerto">Estimate your airport fare</h2><a class="td-line" href="airport.html"><span class="">Airport fares &amp; deposits</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+ <p data-en="Count everyone, including children under 7 who ride free. Airport pickups and drop-offs for 4 or more passengers need a custom quote." data-es="Cuente a todos, incluidos los menores de 7 años que viajan gratis. Los grupos de 4 o más necesitan una cotización personalizada para traslados desde o hacia el aeropuerto.">Count everyone, including children under 7 who ride free. Airport pickups and drop-offs for 4 or more passengers need a custom quote.</p>
  <div class="calculator-grid">
           <div class="form-card">
             <div class="field-grid">
-              <div class="field"><label for="airportDirection">Airport trip</label><select id="airportDirection"><option value="pickup">Pickup from STT</option><option value="dropoff">Drop-off at STT</option></select></div>
+              <div class="field"><label for="airportDirection" data-en="Airport trip" data-es="Viaje al aeropuerto">Airport trip</label><select id="airportDirection"><option value="pickup" data-en="Pickup from STT" data-es="Recogida en STT">Pickup from STT</option><option value="dropoff" data-en="Drop-off at STT" data-es="Traslado a STT">Drop-off at STT</option></select></div>
               <div class="field"><label id="areaLabel" for="airportZone">Destination</label><select id="airportZone">
                   <option value="12">Crown Bay — $12 per person</option>
                   <option value="15">Havensight — $15 per person</option>
@@ -291,14 +292,14 @@
                   <option value="30">West End / Mountain Top — $30 per person</option>
                   <option value="custom">Airbnb or villa not listed — ask for quote</option>
                 </select></div>
-              <div class="field"><label for="airportPeople">Total passengers</label><input id="airportPeople" type="number" min="1" value="2" inputmode="numeric" required></div>
-              <div class="field"><label for="airportChildren">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
+              <div class="field"><label for="airportPeople" data-en="Total passengers" data-es="Total de pasajeros">Total passengers</label><input id="airportPeople" type="number" min="1" value="2" inputmode="numeric" required></div>
+              <div class="field"><label for="airportChildren" data-en="Children under 7 in group" data-es="De ellos, menores de 7">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
             </div>
-            <button class="td-button td-solid" id="calculateRate" type="button">Calculate airport rate</button>
+            <button class="td-button td-solid" id="calculateRate" type="button" data-en="Calculate airport rate" data-es="Calcular tarifa">Calculate airport rate</button>
           </div>
 
           <div class="result-card" aria-live="polite">
-            <span class="estimate-label">Airport quote</span>
+            <span class="estimate-label" data-en="Airport quote" data-es="Cotización de traslado">Airport quote</span>
             <strong class="estimate-total" id="estimateTotal"></strong>
             <p class="estimate-note" id="estimateNote">Text us to confirm your airport fare.</p>
             <a class="td-button td-solid" id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text This Trip for a Quote</a>
@@ -331,5 +332,21 @@
 <nav class="td-dock" aria-label="Quick contact"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text us</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="">Call</span></a><a href="https://wa.me/17867199870">WhatsApp</a></nav>
 <script src="coast.js" defer></script>
 <script src="airport-quote.js?v=3"></script>
+<script>
+let currentLanguage='en';
+function setLanguage(lang){
+  currentLanguage=lang;
+  document.documentElement.lang=lang;
+  const en=document.getElementById('btnEn'), es=document.getElementById('btnEs');
+  if(en&&es){
+    en.classList.toggle('active',lang==='en');
+    es.classList.toggle('active',lang==='es');
+    en.setAttribute('aria-pressed',lang==='en'?'true':'false');
+    es.setAttribute('aria-pressed',lang==='es'?'true':'false');
+  }
+  document.querySelectorAll('[data-en][data-es]').forEach(e=>e.textContent=e.getAttribute('data-'+lang));
+  document.getElementById('airportDirection').dispatchEvent(new Event('change'));
+}
+</script>
 </body>
 </html>

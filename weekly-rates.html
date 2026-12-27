@@ -17,7 +17,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-mark.webp" type="image/webp">
 
-
 <link rel="stylesheet" href="island.css">
 <script type="application/ld+json">
 {
@@ -35,6 +34,7 @@
       "image": "https://topdogtourandtaxi.com/st-thomas-bay.webp",
       "telephone": "+1-786-719-9870",
       "email": "topdogtaxiandtoursstt@gmail.com",
+      "paymentAccepted": "Cash, Venmo, Cash App, PayPal, Apple Pay",
       "areaServed": {
         "@type": "Place",
         "name": "St. Thomas, U.S. Virgin Islands"
@@ -174,7 +174,7 @@
  <div class="td-intro-copy"><p class="td-overline td-loc"><svg class="td-sun" width="54" height="32" viewBox="0 0 54 32" aria-hidden="true" fill="none" stroke-linecap="round"><path fill="#f5ae32" d="M12 21a14 14 0 0 1 28 0Z"/><path d="M27 1v3M15 3l2 4M6 9l5 4m28-9-3 4m11 1-5 4M3 18l4 1m38 0 4-2" stroke="#e78525" stroke-width="2.4"/><path d="M2 23q6-3 12 0t12 0 12 0 13 0M9 28q4-2 8 0t10 0 10 0 8 0" stroke="#087268" stroke-width="2"/></svg>St. Thomas, USVI</p>
  <h1 data-en="Daily &amp; weekly driver rates in St. Thomas" data-es="Tarifas diarias y semanales en St. Thomas">Daily &amp; weekly driver rates in St. Thomas</h1><p class="td-lead" data-en="Tell us where you’re staying and how many rides you need. We’ll quote a day or a week for your group of up to six." data-es="Díganos dónde se hospedará y cuántos viajes necesita. Le cotizamos un día o una semana para su grupo de hasta seis personas.">Tell us where you’re staying and how many rides you need. We’ll quote a day or a week for your group of up to six.</p>
  <div class="td-actions"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%E2%80%99d%20like%20a%20day%20or%20week%20of%20private%20rides%20quote%20in%20St.%20Thomas.%20Dates%3A%20%20%20Guests%3A%20%20%20Where%20we%E2%80%99re%20staying%3A%20%20%20Trips%20and%20stops%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="" data-en="Request a quote" data-es="Solicitar cotización">Request a quote</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="" data-en="Call us" data-es="Llamar">Call us</span></a></div><p class="td-policy" data-en="Children under 7 ride free. Standard luggage is included." data-es="Los menores de 7 años viajan gratis. Equipaje estándar incluido.">Children under 7 ride free. Standard luggage is included.</p></div>
- <div class="td-scene"><div class="td-window"><img src="st-thomas-shore.webp" alt="" fetchpriority="high"></div><img class="td-flower" src="hibiscus.svg" width="282" height="246" alt="" aria-hidden="true"></div>
+ <div class="td-scene"><div class="td-window"><img src="st-thomas-shore.webp" alt="A stretch of sandy beach lined with palms on St. Thomas, USVI" fetchpriority="high"></div><img class="td-flower" src="hibiscus.svg" width="282" height="246" alt="" aria-hidden="true"></div>
  </div></section><section id="daily-weekly" class="td-rates td-section" aria-labelledby="plans-title">
   <div class="td-wrap">
    <div class="td-row"><div><p class="td-overline"><span class="" data-en="Private rides for up to 6 passengers" data-es="Viajes privados para hasta 6 pasajeros">Private rides for up to 6 passengers</span></p>
@@ -218,7 +218,12 @@ let currentLanguage='en';
 function setLanguage(lang){
  currentLanguage=lang;document.documentElement.lang=lang;
  const en=document.getElementById('btnEn'), es=document.getElementById('btnEs');
- if(en&&es){en.classList.toggle('active',lang==='en');es.classList.toggle('active',lang==='es');}
+ if(en&&es){
+   en.classList.toggle('active',lang==='en');
+   es.classList.toggle('active',lang==='es');
+   en.setAttribute('aria-pressed',lang==='en'?'true':'false');
+   es.setAttribute('aria-pressed',lang==='es'?'true':'false');
+ }
  document.querySelectorAll('[data-en][data-es]').forEach(e=>e.textContent=e.getAttribute('data-'+lang));
 }
 </script>

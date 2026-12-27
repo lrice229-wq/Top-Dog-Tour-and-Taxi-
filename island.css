@@ -167,6 +167,28 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
 .td-content :is(.card,.highlight,.quote-box,.steps,p) a:not(.btn,.button,.td-button){text-decoration:underline;text-underline-offset:4px;color:var(--td-teal);font-weight:700}
 .td-content .cta p a:not(.button){color:var(--td-water)}
 .td-content .card img{max-width:100%}
+/* Shared service layouts formerly embedded in the individual pages. */
+.td-content :is(.container,.wrap)>.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:18px}
+.td-content :is(.form-grid,.cards,.split){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.td-content .cards{margin-top:32px}
+.td-content .split{gap:48px}
+.td-content :is(.container,.wrap) :is(.card,.highlight,.notice,.reviews){padding:24px}
+.td-content .highlight{max-width:900px;margin:24px auto}
+.td-content .field{margin-bottom:12px}
+.td-content .quote-box{padding:18px;background:var(--td-shell);border-radius:16px}
+.td-content :is(.quote-total,.big-price){font-size:2.1rem;font-weight:700}
+.td-content .destinations,.td-content .cta-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.td-content .cta-inner{justify-content:space-between}
+.td-content .destinations a{padding:8px 12px;border-radius:24px;background:white;font-weight:700}
+.td-content .faq details{margin-bottom:12px;border-radius:15px;background:white}
+.td-content .faq summary{padding:18px;font-weight:700;cursor:pointer}
+.td-content .faq details p{padding:0 18px 18px}
+.td-content .slideshow{max-width:1000px;margin:auto;overflow:hidden;border-radius:22px;background:white}
+.td-content .slides{display:none;width:100%;height:clamp(310px,52vw,500px);object-fit:cover}
+.td-content .slides.active{display:block}
+.td-content .dots{text-align:center;padding:14px}
+.td-content .dot{height:12px;width:12px;margin:0 5px;background:var(--td-rule);border-radius:50%;display:inline-block;cursor:pointer}
+.td-content .dot.active{background:var(--td-coral)}
 .td-content .form-grid>*{min-width:0}
 .td-content .quote-total{color:var(--td-teal);overflow-wrap:anywhere}
 .td-page .td-content .button-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -231,7 +253,7 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
  .td-row{align-items:flex-start;gap:7px;flex-direction:column}
  .td-row .td-line{font-size:15px;min-height:41px}
  .td-overline{font-size:11px;letter-spacing:1.45px}
- .td-pair,.td-terms,.td-faq-grid,.td-page .td-tiles,.td-page .calculator-grid,.td-content .form-grid,.td-content .grid{grid-template-columns:minmax(0,1fr)}
+ .td-pair,.td-terms,.td-faq-grid,.td-page .td-tiles,.td-page .calculator-grid,.td-content :is(.form-grid,.cards,.split),.td-content :is(.container,.wrap)>.grid,.td-content .grid{grid-template-columns:minmax(0,1fr)}
  .td-plan h3{font-size:29px}.td-plan li{font-size:16px}.td-plan,.td-plan+.td-plan{padding:23px 0;border-left:none}
  .td-pair{margin:18px 0 23px;padding:0}.td-plan+.td-plan{border-top:1px solid var(--td-rule)}
  .td-plan ul{margin:6px 0 2px}.td-plan li svg{height:20px}
@@ -248,7 +270,7 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
  .td-page .td-dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:47px;padding:9px 4px;font-size:15px;gap:6px;text-align:center}
  .td-page .td-dock a:last-child{color:var(--td-teal)}
  .td-content>section:not(.td-section){padding-block:38px}
- .td-page .td-foot{padding-top:38px}.td-content .card,.td-content .highlight{padding:19px}
+ .td-page .td-foot{padding-top:38px}.td-content :is(.container,.wrap) :is(.card,.highlight,.notice,.reviews){padding:19px}
  .td-content .td-faq{padding-block:40px}
  .td-content .td-faq details{padding:0}
  .td-calc-page .box{padding:22px}

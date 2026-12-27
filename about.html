@@ -17,51 +17,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-mark.webp" type="image/webp">
 
-<style>
-*{box-sizing:border-box}
-:root{
-  --ocean:#0b6e8a;--teal:#0f8b8d;--sun:#ffb703;--coral:#ff7b54;--text:#17384d;
-  --shadow:0 10px 30px rgba(13,59,85,.14);--radius:18px;
-}
-body{margin:0;font-family:Arial,sans-serif;background:#eefbff;color:var(--text);line-height:1.6}
-a{text-decoration:none}.container{max-width:1120px;margin:auto;padding:20px}
-.topbar{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.96);box-shadow:0 4px 14px #0001}
-.topbar-inner{max-width:1120px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;color:var(--ocean);font-size:1.05rem}
-.menu-wrap{position:relative}
-.menu-button{border:2px solid var(--ocean);background:white;color:var(--ocean);border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
-.menu{display:none;position:absolute;right:0;top:48px;background:white;min-width:260px;border-radius:18px;box-shadow:0 12px 32px #0002;overflow:hidden;border:1px solid #dbeaf0}
-.menu.open{display:block}.menu a{display:block;padding:13px 16px;color:var(--text);font-weight:800;border-bottom:1px solid #eef4f6}.menu a:hover{background:#eefbff}
-.langs{display:flex;gap:8px}.lang-btn{border:2px solid var(--ocean);background:white;color:var(--ocean);padding:8px 14px;border-radius:999px;font-weight:900;cursor:pointer}.lang-btn.active{background:var(--ocean);color:white}
-header{color:white;text-align:center;padding:86px 20px 76px;background-size:cover;background-position:center;background-repeat:no-repeat;position:relative}
-header:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,46,62,.68),rgba(7,46,62,.58));z-index:0}
-header .container{position:relative;z-index:1}
-.top-logo{width:170px;max-width:82%;display:block;margin:0 auto 20px;border-radius:20px;box-shadow:0 10px 25px #0004}
-.logo-fallback{display:none;margin:0 auto 20px;background:white;color:var(--ocean);border:3px solid var(--sun);border-radius:20px;padding:18px;max-width:330px;font-size:1.5rem;font-weight:900}
-h1{font-size:2.7rem;margin:0 0 12px}.subtitle{max-width:850px;margin:0 auto 24px;color:#f7fcff;font-size:1.08rem}
-.button-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
-.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:900;text-align:center;box-shadow:0 8px 18px #0002;border:0;cursor:pointer}
-.btn-primary{background:var(--coral);color:white}.btn-secondary{background:white;color:var(--ocean)}.btn-gold{background:var(--sun);color:#17384d}
-.notice{max-width:900px;margin:24px auto 0;background:#fffffff5;color:#8f250d;border:3px solid var(--sun);border-radius:18px;padding:16px;font-weight:900}
-section{padding:54px 0}h2{text-align:center;color:var(--ocean);font-size:2rem;margin:0 0 18px}.section-note{max-width:850px;margin:0 auto 24px;text-align:center;color:#4f6d7d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}.card,.highlight{background:#fffffff2;border-radius:18px;padding:24px;box-shadow:var(--shadow);border:1px solid #0f8b8d14}.card h3,.highlight h3{margin-top:0;color:var(--ocean)}
-.highlight{max-width:900px;margin:24px auto;background:#fff8e1;border-left:7px solid var(--sun)}
-.big-price{font-size:2.4rem;font-weight:900;color:var(--coral);margin:6px 0}.important{font-size:1.2rem;font-weight:900;color:#8f250d}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-label{font-weight:900;color:var(--ocean)}input,select{width:100%;padding:12px;border:1px solid #cfe2ea;border-radius:12px;font-size:1rem;background:white}
-.help-text{font-size:.92rem;color:#617d8c}.calc-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--coral),var(--sun));color:white;border:0;border-radius:999px;font-weight:900;font-size:1rem;cursor:pointer}
-.quote-total{font-size:2.1rem;font-weight:900;color:var(--coral)}.quote-box{background:#fff9ef;border-radius:16px;padding:18px;border:1px solid #e7eef1}
-.slideshow{max-width:1000px;margin:auto;overflow:hidden;border-radius:22px;box-shadow:0 10px 28px #0002;background:white}.slides{display:none;width:100%;height:500px;object-fit:cover}.slides.active{display:block}
-.dots{text-align:center;padding:14px;background:white}.dot{height:12px;width:12px;margin:0 5px;background:#c6d9e6;border-radius:50%;display:inline-block;cursor:pointer}.dot.active{background:var(--coral)}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.video-box{background:#fffffff2;border-radius:18px;padding:18px;box-shadow:var(--shadow)}video{width:100%;border-radius:16px;background:#123;display:block;max-height:420px}
-footer{text-align:center;padding:30px;color:#5c7381;background:#f8fcff}footer a{color:var(--ocean);font-weight:800}.quick-contact{display:none}
-body.darkpage{background:#071826;color:#f5fbff}
-body.darkpage .topbar{background:rgba(7,24,38,.95)}body.darkpage .brand{color:white}body.darkpage .menu-button{background:transparent;color:white;border-color:#59b8c9}body.darkpage .lang-btn{background:transparent;color:white;border-color:#59b8c9}body.darkpage .lang-btn.active{background:#59b8c9;color:#071826}
-body.darkpage header:before{background:linear-gradient(rgba(5,18,30,.78),rgba(5,18,30,.88))}
-body.darkpage .card,body.darkpage .highlight,body.darkpage .video-box{background:rgba(255,255,255,.10);color:#f5fbff;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
-body.darkpage .card h3,body.darkpage .highlight h3,body.darkpage h2{color:#d9f4ff}body.darkpage .section-note{color:#dbe9f1}body.darkpage footer{background:#071826;color:#dbe9f1}
-@media(max-width:850px){body{padding-bottom:82px}.form-grid{grid-template-columns:1fr}.topbar-inner{align-items:flex-start}.langs{flex-wrap:wrap}.btn{width:100%}h1{font-size:2rem}.slides{height:310px}.menu{right:0;left:auto}.quick-contact{position:fixed;right:9px;bottom:9px;left:9px;z-index:120;display:grid;grid-template-columns:.72fr 1.28fr;gap:8px;padding:8px;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 16px 40px rgba(7,59,76,.25)}.quick-contact .btn{min-height:48px;padding:12px 10px}}
-.floating-sms{position:fixed;right:16px;bottom:90px;z-index:1100;background:#12b76a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:900;text-decoration:none;box-shadow:0 10px 24px #0003}</style>
 <link rel="stylesheet" href="island.css">
 <script type="application/ld+json">
 {
@@ -79,6 +34,7 @@ body.darkpage .card h3,body.darkpage .highlight h3,body.darkpage h2{color:#d9f4f
       "image": "https://topdogtourandtaxi.com/st-thomas-bay.webp",
       "telephone": "+1-786-719-9870",
       "email": "topdogtaxiandtoursstt@gmail.com",
+      "paymentAccepted": "Cash, Venmo, Cash App, PayPal, Apple Pay",
       "areaServed": {
         "@type": "Place",
         "name": "St. Thomas, U.S. Virgin Islands"
@@ -138,7 +94,7 @@ body.darkpage .card h3,body.darkpage .highlight h3,body.darkpage h2{color:#d9f4f
  <div class="td-intro-copy"><p class="td-overline td-loc"><svg class="td-sun" width="54" height="32" viewBox="0 0 54 32" aria-hidden="true" fill="none" stroke-linecap="round"><path fill="#f5ae32" d="M12 21a14 14 0 0 1 28 0Z"/><path d="M27 1v3M15 3l2 4M6 9l5 4m28-9-3 4m11 1-5 4M3 18l4 1m38 0 4-2" stroke="#e78525" stroke-width="2.4"/><path d="M2 23q6-3 12 0t12 0 12 0 13 0M9 28q4-2 8 0t10 0 10 0 8 0" stroke="#087268" stroke-width="2"/></svg>St. Thomas, USVI</p>
  <h1 data-en="About Top Dog Tour &amp; Taxi" data-es="Sobre Top Dog Tour &amp; Taxi">About Top Dog Tour &amp; Taxi</h1><p class="td-lead" data-en="We’re a local St. Thomas taxi service. Call, text or WhatsApp us with your plans and we’ll work out the rides with you." data-es="Somos un servicio de taxi local en St. Thomas. Llámenos o envíenos un mensaje de texto o WhatsApp para organizar sus viajes.">We’re a local St. Thomas taxi service. Call, text or WhatsApp us with your plans and we’ll work out the rides with you.</p>
  <div class="td-actions"><a class="td-button td-solid" href="https://wa.me/17867199870?text=Hi%20Top%20Dog%20Tour%20%26%20Taxi%2C%20I%20need%20transportation%20in%20St.%20Thomas."><span class="" data-en="WhatsApp" data-es="WhatsApp">WhatsApp</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="" data-en="Call us" data-es="Llamar">Call us</span></a></div><p class="td-policy" data-en="No bag fees. Children under 7 ride free. Private service for your party." data-es="Sin cargos por maletas. Niños menores de 7 viajan gratis. Servicio privado para tu grupo.">No bag fees. Children under 7 ride free. Private service for your party.</p></div>
- <div class="td-scene"><div class="td-window"><img src="st-thomas-bay-small.webp" alt="" fetchpriority="high"></div><img class="td-flower" src="hibiscus.svg" width="282" height="246" alt="" aria-hidden="true"></div>
+ <div class="td-scene"><div class="td-window"><img src="st-thomas-bay-small.webp" alt="A sailboat in a turquoise bay below the green hills of St. Thomas" fetchpriority="high"></div><img class="td-flower" src="hibiscus.svg" width="282" height="246" alt="" aria-hidden="true"></div>
  </div></section><div class="td-content"><section><div class="container"><h2>How to find your driver</h2>
   <p>Coming off a cruise ship? At <a href="havensight-cruise-pickup.html">Havensight</a>, we meet across from the port at China King. At <a href="crown-bay-cruise-pickup.html">Crown Bay</a>, look for the red roof at Scoops &amp; Brews.</p>
   <p>Flying in? Send your flight number, arrival time, group size and bag count when you <a href="airport.html">request an airport ride</a>. We’ll confirm your pickup details with you. For several days of rides, see our <a href="weekly-rates.html">daily and weekly plans</a>.</p></div></section></div>
@@ -161,7 +117,12 @@ let currentLanguage='en';
 function setLanguage(lang){
  currentLanguage=lang;document.documentElement.lang=lang;
  const en=document.getElementById('btnEn'), es=document.getElementById('btnEs');
- if(en&&es){en.classList.toggle('active',lang==='en');es.classList.toggle('active',lang==='es');}
+ if(en&&es){
+   en.classList.toggle('active',lang==='en');
+   es.classList.toggle('active',lang==='es');
+   en.setAttribute('aria-pressed',lang==='en'?'true':'false');
+   es.setAttribute('aria-pressed',lang==='es'?'true':'false');
+ }
  document.querySelectorAll('[data-en][data-es]').forEach(e=>e.textContent=e.getAttribute('data-'+lang));
 }
 function money(n){return '$'+Number(n).toFixed(2)}

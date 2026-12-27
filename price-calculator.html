@@ -40,6 +40,7 @@
       "image": "https://topdogtourandtaxi.com/st-thomas-bay.webp",
       "telephone": "+1-786-719-9870",
       "email": "topdogtaxiandtoursstt@gmail.com",
+      "paymentAccepted": "Cash, Venmo, Cash App, PayPal, Apple Pay",
       "areaServed": {
         "@type": "Place",
         "name": "St. Thomas, U.S. Virgin Islands"
@@ -87,7 +88,7 @@
    <nav class="td-desktop" aria-label="Main navigation"><a href="airport.html">Airport</a><a href="cruise-pickup.html">Cruise pickup</a><a href="weekly-rates.html">Daily &amp; weekly rates</a>
      <details><summary>Explore <svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="td-drop"><a href="local-rides.html">Local rides</a><a href="tours.html">Island tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="price-calculator.html" aria-current="page">Airport fare calculator</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a></div></details>
    </nav>
-   
+   <div class="td-languages" role="group" aria-label="Language"><button id="btnEn" type="button" lang="en" aria-label="English" aria-pressed="true" class="active" onclick="setLanguage('en')">EN</button><button id="btnEs" type="button" lang="es" aria-label="Español" aria-pressed="false" onclick="setLanguage('es')">ES</button></div>
    <a class="td-call" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span>786-719-9870</span></a>
    <details class="td-mobile"><summary aria-label="Menu"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary>
     <nav class="td-drop" aria-label="Mobile navigation"><a href="/">Home</a><a href="airport.html">Airport</a><a href="cruise-pickup.html">Cruise pickup</a><a href="weekly-rates.html">Daily &amp; weekly rates</a><a href="local-rides.html">Local rides</a><a href="tours.html">Island tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="price-calculator.html" aria-current="page">Airport fare calculator</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a><a href="https://wa.me/17867199870">WhatsApp</a><a href="https://calendar.app.google/QhGbrGE2vqHfdK3t5">Booking calendar</a></nav>
@@ -96,9 +97,9 @@
 </div>
 <main id="main">
 <section class="td-calc-page"><div class="box">
-<h1>STT airport fare calculator</h1>
-<p>Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free. Red Hook is $22 per person each way for groups of 1 to 3.</p>
-<div class="field"><label for="airportDirection">Airport trip</label><select id="airportDirection"><option value="pickup">Pickup from STT</option><option value="dropoff">Drop-off at STT</option></select></div>
+<h1 data-en="STT airport fare calculator" data-es="Calculadora de tarifas del aeropuerto STT">STT airport fare calculator</h1>
+<p data-en="Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free. Red Hook is $22 per person each way for groups of 1 to 3." data-es="Los grupos de 4 o más necesitan una cotización personalizada para traslados desde o hacia el aeropuerto. Cuente a todos, incluidos los menores de 7 años que viajan gratis. Para grupos de 1 a 3, la tarifa de Red Hook es de $22 por persona por trayecto.">Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free. Red Hook is $22 per person each way for groups of 1 to 3.</p>
+<div class="field"><label for="airportDirection" data-en="Airport trip" data-es="Viaje al aeropuerto">Airport trip</label><select id="airportDirection"><option value="pickup" data-en="Pickup from STT" data-es="Recogida en STT">Pickup from STT</option><option value="dropoff" data-en="Drop-off at STT" data-es="Traslado a STT">Drop-off at STT</option></select></div>
               <div class="field"><label id="areaLabel" for="destination">Destination</label><select id="destination">
 <option value="25">Sapphire / Margaritaville — $25</option>
 <option value="22">Red Hook — $22</option>
@@ -112,16 +113,16 @@
 <option value="30">West End / Mountain Top — $30</option>
 <option value="ask">Airbnb / villa not listed — custom/ask</option>
 </select></div>
-              <div class="field"><label for="people">Total passengers</label><input id="people" type="number" min="1" value="2" inputmode="numeric" required></div>
-              <div class="field"><label for="airportChildren">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
-<button type="button" id="calculateRate">Calculate</button>
+              <div class="field"><label for="people" data-en="Total passengers" data-es="Total de pasajeros">Total passengers</label><input id="people" type="number" min="1" value="2" inputmode="numeric" required></div>
+              <div class="field"><label for="airportChildren" data-en="Children under 7 in group" data-es="De ellos, menores de 7">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
+<button type="button" id="calculateRate" data-en="Calculate" data-es="Calcular">Calculate</button>
 <div aria-live="polite" aria-atomic="true">
 <div class="total" id="total"></div>
 <div id="details">Text us to confirm your airport fare.</div>
 </div>
 <a id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text for a quote</a>
-<p><a href="/">Back to home</a></p>
-</div><a class="td-line" href="airport.html"><span class="">Airport rides &amp; deposit options</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
+<p><a href="/" data-en="Back to home" data-es="Volver al inicio">Back to home</a></p>
+</div><a class="td-line" href="airport.html"><span class="" data-en="Airport rides &amp; deposit options" data-es="Traslados al aeropuerto y opciones de depósito">Airport rides &amp; deposit options</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section>
 </main>
 <footer class="td-foot">
  <div class="td-wrap">
@@ -137,5 +138,22 @@
 <nav class="td-dock" aria-label="Quick contact"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text us</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="">Call</span></a><a href="https://wa.me/17867199870">WhatsApp</a></nav>
 <script src="coast.js" defer></script>
 <script src="airport-quote.js?v=3"></script>
+<script>
+let currentLanguage='en';
+function setLanguage(lang){
+  currentLanguage=lang;
+  document.documentElement.lang=lang;
+  const en=document.getElementById('btnEn'), es=document.getElementById('btnEs');
+  if(en&&es){
+    en.classList.toggle('active',lang==='en');
+    es.classList.toggle('active',lang==='es');
+    en.setAttribute('aria-pressed',lang==='en'?'true':'false');
+    es.setAttribute('aria-pressed',lang==='es'?'true':'false');
+  }
+  document.querySelectorAll('[data-en][data-es]').forEach(e=>e.textContent=e.getAttribute('data-'+lang));
+  const dir=document.getElementById('airportDirection');
+  if(dir)dir.dispatchEvent(new Event('change'));
+}
+</script>
 </body>
 </html>
