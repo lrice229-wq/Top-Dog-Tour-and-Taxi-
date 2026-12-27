@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the static site's SEO metadata, structured data, and local links."""
+"""Validate metadata, language controls, links, fares and sitemap coverage."""
 
 from collections import Counter
+from datetime import date
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -26,11 +27,14 @@ class PageParser(HTMLParser):
         self.local_refs: list[str] = []
         self.robots = 0
         self.titles = 0
+        self.translation_errors: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
         if tag == "title":
             self.titles += 1
+            if not attributes.get("data-es"):
+                self.translation_errors.append("missing Spanish page title")
         elif tag == "h1":
             self.h1s += 1
         elif tag == "meta" and attributes.get("name") == "description":
@@ -46,6 +50,15 @@ class PageParser(HTMLParser):
         if element_id:
             self.ids.append(element_id)
 
+        if tag != "title" and ("data-en" in attributes or "data-es" in attributes):
+            en, es = attributes.get("data-en"), attributes.get("data-es")
+            if not en or not es:
+                self.translation_errors.append(f"missing translation on <{tag}>")
+            else:
+                amounts = r"\$\d+(?:\.\d+)?|\d+%"
+                if sorted(re.findall(amounts, en)) != sorted(re.findall(amounts, es)):
+                    self.translation_errors.append(f"price or discount differs in Spanish for {en[:65]}")
+
         for attribute in ("href", "src"):
             reference = attributes.get(attribute)
             if reference and not reference.startswith(
@@ -59,6 +72,13 @@ def validate_page(path: Path) -> list[str]:
     source = path.read_text(encoding="utf-8")
     parser = PageParser()
     parser.feed(source)
+    errors.extend(f"{path.name}: {issue}" for issue in parser.translation_errors)
+    for element_id in ("btnEn", "btnEs"):
+        if element_id not in parser.ids:
+            errors.append(f"{path.name}: missing language button {element_id}")
+    for script in ("coast.js", "analytics.js"):
+        if sum(ref.split("?")[0] == script for ref in parser.local_refs) != 1:
+            errors.append(f"{path.name}: expected one reference to {script}")
 
     expected_counts = {
         "title": (parser.titles, 1),
@@ -151,6 +171,19 @@ def validate_sitemap() -> list[str]:
 
     if len(locations) != len(set(locations)):
         errors.append("sitemap.xml: duplicate URLs")
+
+    for page in ROOT.glob("*.html"):
+        expected = SITE_ORIGIN + ("" if page.name == "index.html" else page.name)
+        if expected not in locations:
+            errors.append(f"sitemap.xml: missing URL {expected}")
+    for item in root.findall(f"{namespace}url"):
+        modified = item.findtext(f"{namespace}lastmod")
+        if modified is not None:
+            try:
+                if date.fromisoformat(modified) > date.today():
+                    errors.append(f"sitemap.xml: future modification date {modified}")
+            except ValueError:
+                errors.append(f"sitemap.xml: invalid modification date {modified}")
 
     for location in locations:
         if not location or not location.startswith(SITE_ORIGIN):

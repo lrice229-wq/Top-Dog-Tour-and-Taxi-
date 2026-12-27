@@ -344,3 +344,8 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
  .td-fares :is(th,td){padding:10px 4px}
  .td-fares thead{font-size:13px}
 }
+
+/* Calendar displays appointments in the visitor's selected time zone. */
+.td-page .td-clock{font-size:14px;line-height:1.5;color:var(--td-text);margin:14px 0;max-width:48em}
+.td-page .td-clock a{font-weight:700;color:var(--td-teal);text-underline-offset:3px}
+.td-page-grocery #breakdown{white-space:pre-line}
