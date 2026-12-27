@@ -11,15 +11,20 @@
 <meta property="og:type" content="website">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TaxiService","@id":"https://topdogtourandtaxi.com/#business","name":"Top Dog Tour & Taxi","url":"https://topdogtourandtaxi.com/","telephone":"+1-786-719-9870","image":"https://topdogtourandtaxi.com/logo1.png","areaServed":{"@type":"Place","name":"St. Thomas, U.S. Virgin Islands"}},{"@type":"Service","@id":"https://topdogtourandtaxi.com/price-calculator.html#service","name":"St. Thomas Airport Transportation Price Calculator","serviceType":"Airport transportation estimate calculator","url":"https://topdogtourandtaxi.com/price-calculator.html","provider":{"@id":"https://topdogtourandtaxi.com/#business"},"areaServed":{"@type":"Place","name":"St. Thomas, U.S. Virgin Islands"},"description":"Calculator for listed private STT airport transportation destinations."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://topdogtourandtaxi.com/"},{"@type":"ListItem","position":2,"name":"St. Thomas Airport Transportation Price Calculator","item":"https://topdogtourandtaxi.com/price-calculator.html"}]}]}</script>
+<style>
+#bookEstimate[hidden], #depositOptions[hidden], #depositPanel[hidden] { display:none }
+#estimateTotal.needs-quote, #total.needs-quote { font-size:clamp(1.45rem,4vw,2.2rem); line-height:1.15; overflow-wrap:anywhere }
+</style>
+<style>*{box-sizing:border-box}input,select{min-height:44px;font-size:16px;padding:8px}#bookEstimate{display:inline-block;margin:14px 0 6px;color:#075a70;font-weight:bold}.box{margin-bottom:65px}#details{line-height:1.5}</style>
 </head>
 <body>
 <div class="box">
 <h1>Airport Price Calculator</h1>
-<p>Use this page for quick airport pickup estimates.</p>
-<label for="destination">Destination</label>
-<select id="destination">
+<p>Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free.</p>
+<div class="field"><label for="airportDirection">Airport trip</label><select id="airportDirection"><option value="pickup">Pickup from STT</option><option value="dropoff">Drop-off at STT (by request)</option></select></div>
+              <div class="field"><label id="areaLabel" for="destination">Destination</label><select id="destination">
 <option value="25">Sapphire / Margaritaville — $25</option>
-<option value="23">Red Hook — $23</option>
+<option value="22">Red Hook — $22</option>
 <option value="20">Bolongo — $20</option>
 <option value="12">Crown Bay — $12</option>
 <option value="15">Blackbeard’s Castle — $15</option>
@@ -27,15 +32,19 @@
 <option value="25">Magens / Peterborg — $25</option>
 <option value="25">Ritz / Secret Harbour — $25</option>
 <option value="15">Havensight — $15</option>
+<option value="30">West End / Mountain Top — $30</option>
 <option value="ask">Airbnb / villa not listed — custom/ask</option>
-</select>
-<label for="people">Number of people</label>
-<input id="people" type="number" min="1" value="2">
-<button onclick="calc()">Calculate</button>
-<div class="total" id="total">$0.00</div>
-<div id="details">Choose destination and tap Calculate.</div>
+</select></div>
+              <div class="field"><label for="people">Total passengers</label><input id="people" type="number" min="1" value="2" inputmode="numeric" required></div>
+              <div class="field"><label for="airportChildren">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
+<button type="button" id="calculateRate">Calculate</button>
+<div aria-live="polite" aria-atomic="true">
+<div class="total" id="total"></div>
+<div id="details">Text us to confirm your airport fare.</div>
+</div>
+<a id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text for a quote</a>
 <p><a href="index.html">← Back to Home</a></p>
 </div>
 <a class="floating-sms" href="sms:+17867199870">Chat Now</a>
-<script>function calc(){const d=document.getElementById('destination');const v=d.value;const p=Number(document.getElementById('people').value);const total=document.getElementById('total');const details=document.getElementById('details');if(v==='ask'){total.innerText='Ask Us';details.innerText='Please text us for custom villa/Airbnb pricing.';return;}const rate=Number(v);const t=rate*p;total.innerText='$'+t.toFixed(2);details.innerHTML='<b>Rate:</b> $'+rate.toFixed(2)+' per person<br><b>People:</b> '+p+'<br><b>Destination:</b> '+d.options[d.selectedIndex].text;}</script>
+<script src="airport-quote.js"></script>
 </body></html>

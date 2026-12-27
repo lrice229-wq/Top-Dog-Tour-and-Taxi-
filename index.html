@@ -664,7 +664,7 @@
 
     .field-grid {
       display: grid;
-      grid-template-columns: 1fr 150px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 15px;
     }
 
@@ -1301,7 +1301,7 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
       "name": "Do you offer taxi service from STT airport?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Top Dog Tour & Taxi offers private pickup from Cyril E. King Airport to hotels, villas, condos, ferry areas and other destinations across St. Thomas."
+        "text": "Yes. We offer private rides between Cyril E. King Airport and hotels, villas, vacation rentals and ferry terminals on St. Thomas. Groups of 4 or more need a custom quote for airport pickups and drop-offs."
       }
     },
     {
@@ -1339,6 +1339,11 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
   ]
 }
 </script>
+<style>
+#bookEstimate[hidden], #depositOptions[hidden], #depositPanel[hidden] { display:none }
+#estimateTotal.needs-quote, #total.needs-quote { font-size:clamp(1.45rem,4vw,2.2rem); line-height:1.15; overflow-wrap:anywhere }
+.calculator-grid > *, .field-grid > * { min-width:0 } .calculator-grid .field-grid .field:nth-child(-n+2){grid-column:1/-1}
+</style>
 </head>
 
 <body>
@@ -1404,9 +1409,9 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
           </article>
           <article class="service-card" id="airport">
             <span class="service-icon" aria-hidden="true">✈</span>
-            <h3>STT Airport Pickup</h3>
-            <p>Request private pickup from Cyril E. King Airport to your hotel, villa, resort or ferry. Send your flight details and luggage count.</p>
-            <div class="card-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20an%20STT%20airport%20pickup%20quote.%20Flight%3A%20%20Arrival%20date%20and%20time%3A%20%20Destination%3A%20%20Guests%3A%20%20Bags%3A%20">Text Us for a Quote</a><a class="service-link" href="airport.html">Airport pickup details →</a></div>
+            <h3>STT Airport Pickups &amp; Drop-offs</h3>
+            <p>Travel between Cyril E. King Airport and your hotel, villa, resort or ferry. Groups of 4 or more need a custom quote for airport pickups and drop-offs.</p>
+            <div class="card-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text Us for a Quote</a><a class="service-link" href="airport.html">Airport ride details →</a></div>
           </article>
         </div>
         <p class="more-services">More ways to explore: <a href="local-rides.html">local rides</a> · <a href="tours.html">island tours</a> · <a href="grocery.html">grocery service</a></p>
@@ -1418,41 +1423,37 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
     <section class="calculator-section" id="rates" aria-labelledby="rates-title">
       <div class="container">
         <p class="section-kicker">Airport rate estimator</p>
-        <h2 class="section-heading" id="rates-title">Estimate your STT airport pickup</h2>
-        <p class="section-intro">Choose a destination and passenger count. Rates shown are per person and the calculator gives an estimated total.</p>
+        <h2 class="section-heading" id="rates-title">Estimate your STT airport ride</h2>
+        <p class="section-intro">Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free.</p>
 
         <div class="calculator-grid">
           <div class="form-card">
             <div class="field-grid">
-              <div>
-                <label for="airportZone">Destination</label>
-                <select id="airportZone">
+              <div class="field"><label for="airportDirection">Airport trip</label><select id="airportDirection"><option value="pickup">Pickup from STT</option><option value="dropoff">Drop-off at STT (by request)</option></select></div>
+              <div class="field"><label id="areaLabel" for="airportZone">Destination</label><select id="airportZone">
                   <option value="12">Crown Bay — $12 per person</option>
                   <option value="15">Havensight — $15 per person</option>
                   <option value="15">Blackbeard’s Castle — $15 per person</option>
                   <option value="18">Marriott / Frenchman’s Reef — $18 per person</option>
                   <option value="20">Bolongo — $20 per person</option>
-                  <option value="23">Red Hook — $23 per person</option>
+                  <option value="22">Red Hook — $22 per person</option>
                   <option value="25">Sapphire / Margaritaville — $25 per person</option>
                   <option value="25">Ritz / Secret Harbour — $25 per person</option>
                   <option value="25">Magens / Peterborg — $25 per person</option>
                   <option value="30">West End / Mountain Top — $30 per person</option>
                   <option value="custom">Airbnb or villa not listed — ask for quote</option>
-                </select>
-              </div>
-              <div>
-                <label for="airportPeople">Passengers (max 4 with luggage)</label>
-                <input id="airportPeople" type="number" min="1" max="4" value="2" inputmode="numeric">
-              </div>
+                </select></div>
+              <div class="field"><label for="airportPeople">Total passengers</label><input id="airportPeople" type="number" min="1" value="2" inputmode="numeric" required></div>
+              <div class="field"><label for="airportChildren">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
             </div>
             <button class="button button-primary" id="calculateRate" type="button">Calculate airport rate</button>
           </div>
 
           <div class="result-card" aria-live="polite">
-            <span class="estimate-label">Estimated trip total</span>
-            <strong class="estimate-total" id="estimateTotal">$24</strong>
-            <p class="estimate-note" id="estimateNote">Crown Bay · 2 passengers at $12 per person</p>
-            <a class="button button-primary" id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20an%20STT%20airport%20pickup%20quote.%20Flight%3A%20%20Arrival%20date%20and%20time%3A%20%20Destination%3A%20%20Guests%3A%20%20Bags%3A%20">Text This Trip for a Quote</a>
+            <span class="estimate-label">Airport quote</span>
+            <strong class="estimate-total" id="estimateTotal"></strong>
+            <p class="estimate-note" id="estimateNote">Text us to confirm your airport fare.</p>
+            <a class="button button-primary" id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text This Trip for a Quote</a>
           </div>
         </div>
       </div>
@@ -1491,7 +1492,7 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
         <div class="faq-list">
           <details>
             <summary>Do you offer taxi service from STT airport?</summary>
-            <p>Yes. We offer private pickup from Cyril E. King Airport to hotels, villas, vacation rentals, ferry areas and other destinations across St. Thomas.</p>
+            <p>Yes. We offer private rides between Cyril E. King Airport and hotels, villas, vacation rentals and ferry terminals on St. Thomas. Groups of 4 or more need a custom quote for airport pickups and drop-offs.</p>
           </details>
           <details>
             <summary>Do you pick up at Crown Bay and Havensight?</summary>
@@ -1559,7 +1560,6 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
   <nav class="mobile-actions" aria-label="Quick contact"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20">Text Us</a><a class="button button-secondary" href="tel:+17867199870">Call</a></nav>
 
   <script>
-    const phoneNumber = "17867199870";
     const menuButton = document.getElementById("menuToggle");
     const siteNav = document.getElementById("siteNav");
 
@@ -1581,41 +1581,8 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
       });
     });
 
-    const zone = document.getElementById("airportZone");
-    const people = document.getElementById("airportPeople");
-    const total = document.getElementById("estimateTotal");
-    const note = document.getElementById("estimateNote");
-    const bookEstimate = document.getElementById("bookEstimate");
-
-    function calculateAirportRate() {
-      const passengerCount = Math.min(4, Math.max(1, Number.parseInt(people.value, 10) || 1));
-      people.value = passengerCount;
-
-      if (zone.value === "custom") {
-        total.textContent = "Ask us";
-        note.textContent = "Send the property name or address for an exact quote.";
-        bookEstimate.href = `sms:+${phoneNumber}?body=${encodeURIComponent("Hi Top Dog Tour & Taxi, I need an airport pickup quote for a villa or Airbnb that is not listed. The property/address is: ")}`;
-        return;
-      }
-
-      const perPerson = Number(zone.value);
-      const destinationName = zone.options[zone.selectedIndex].text.split(" — ")[0];
-      const estimate = perPerson * passengerCount;
-      total.textContent = `$${estimate}`;
-      note.textContent = `${destinationName} · ${passengerCount} ${passengerCount === 1 ? "passenger" : "passengers"} at $${perPerson} per person`;
-
-      const message = `Hi Top Dog Tour & Taxi, I want to book STT airport pickup to ${destinationName} for ${passengerCount} ${passengerCount === 1 ? "passenger" : "passengers"}. The calculator estimate is $${estimate}. My flight and arrival details are: `;
-      bookEstimate.href = `sms:+${phoneNumber}?body=${encodeURIComponent(message)}`;
-    }
-
-    document.getElementById("calculateRate").addEventListener("click", calculateAirportRate);
-    zone.addEventListener("change", calculateAirportRate);
-    people.addEventListener("change", calculateAirportRate);
-
-
-
-    calculateAirportRate();
   </script>
+  <script src="airport-quote.js"></script>
 </body>
 </html>
 
