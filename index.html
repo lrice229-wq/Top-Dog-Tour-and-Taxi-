@@ -1,1432 +1,280 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-
-
-
-
-
-  <meta property="og:site_name" content="Top Dog Tour &amp; Taxi">
-
-
-
-  <meta property="og:image" content="https://topdogtourandtaxi.com/hero-st-thomas.webp">
-  <meta property="og:image:alt" content="View over St. Thomas, U.S. Virgin Islands">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#073b4c">
-
-  <link rel="preload" href="hero-st-thomas.webp" as="image" type="image/webp" fetchpriority="high">
-
-
-
-
-
-  <style>
-    :root {
-      --ink: #16333b;
-      --muted: #5b7075;
-      --navy: #073b4c;
-      --navy-2: #0b5361;
-      --teal: #0c8f8a;
-      --aqua: #dff5f1;
-      --sand: #fbf5e9;
-      --gold: #f2b544;
-      --gold-dark: #8a5a00;
-      --white: #fff;
-      --line: #d9e3e1;
-      --shadow: 0 18px 48px rgba(7, 59, 76, .13);
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 86px;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--white);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body.menu-open {
-      overflow: hidden;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
-
-    button,
-    .button {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 36px));
-      margin-inline: auto;
-    }
-
-    .skip-link {
-      position: fixed;
-      left: 12px;
-      top: -80px;
-      z-index: 1000;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--white);
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, .95);
-      border-bottom: 1px solid rgba(7, 59, 76, .1);
-      backdrop-filter: blur(14px);
-    }
-
-    .nav-shell {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--navy);
-      font-weight: 900;
-      letter-spacing: -.03em;
-    }
-
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 4px 14px rgba(7, 59, 76, .18);
-    }
-
-    .brand-copy {
-      line-height: 1.05;
-    }
-
-    .brand-copy small {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .desktop-nav > a:not(.button) {
-      color: #355057;
-      text-decoration: none;
-      font-size: .94rem;
-      font-weight: 750;
-    }
-
-    .desktop-nav > a:hover,
-    .desktop-nav > a:focus-visible {
-      color: var(--teal);
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 46px;
-      height: 46px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--white);
-      color: var(--navy);
-      cursor: pointer;
-      font-size: 1.3rem;
-    }
-
-    .button {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border: 0;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 850;
-      line-height: 1.2;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button:focus-visible,
-    .menu-toggle:focus-visible,
-    summary:focus-visible,
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 3px solid rgba(12, 143, 138, .28);
-      outline-offset: 3px;
-    }
-
-    .button-primary {
-      background: var(--gold);
-      color: #302000;
-      box-shadow: 0 9px 22px rgba(242, 181, 68, .25);
-    }
-
-    .button-primary:hover {
-      background: #ffc65a;
-    }
-
-    .button-secondary {
-      background: var(--white);
-      color: var(--navy);
-      box-shadow: 0 9px 22px rgba(7, 59, 76, .12);
-    }
-
-    .button-outline {
-      border: 1px solid rgba(255, 255, 255, .55);
-      background: rgba(255, 255, 255, .08);
-      color: var(--white);
-    }
-
-    .button-teal {
-      background: var(--teal);
-      color: var(--white);
-      box-shadow: 0 9px 22px rgba(12, 143, 138, .2);
-    }
-
-    .hero {
-      position: relative;
-      min-height: 680px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: var(--navy);
-      isolation: isolate;
-    }
-
-    .hero-photo,
-    .hero-shade {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .hero-photo {
-      z-index: -3;
-      object-fit: cover;
-      object-position: 50% 54%;
-    }
-
-    .hero-shade {
-      z-index: -2;
-      background:
-        linear-gradient(90deg, rgba(4, 37, 48, .93) 0%, rgba(4, 37, 48, .78) 49%, rgba(4, 37, 48, .42) 100%),
-        linear-gradient(0deg, rgba(4, 37, 48, .45), transparent 45%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.22fr) minmax(320px, .78fr);
-      align-items: center;
-      gap: 54px;
-      padding-block: 88px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 18px;
-      color: #d8fffa;
-      font-size: .83rem;
-      font-weight: 900;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 3px;
-      border-radius: 999px;
-      background: var(--gold);
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1,
-    h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      letter-spacing: -.035em;
-      text-wrap: balance;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin-bottom: 22px;
-      color: var(--white);
-      font-size: clamp(2.75rem, 6vw, 5.4rem);
-      line-height: .98;
-    }
-
-    .hero-lead {
-      max-width: 680px;
-      margin-bottom: 28px;
-      color: rgba(255, 255, 255, .88);
-      font-size: clamp(1.05rem, 2vw, 1.28rem);
-      line-height: 1.55;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .benefit-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .benefit {
-      padding: 8px 12px;
-      border: 1px solid rgba(255, 255, 255, .24);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .1);
-      color: var(--white);
-      font-size: .84rem;
-      font-weight: 780;
-      backdrop-filter: blur(8px);
-    }
-
-    .fast-card {
-      padding: 30px;
-      border: 1px solid rgba(255, 255, 255, .22);
-      border-radius: 28px;
-      background: rgba(255, 255, 255, .96);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, .25);
-    }
-
-    .fast-card .mini-label {
-      margin-bottom: 10px;
-      color: var(--teal);
-      font-size: .78rem;
-      font-weight: 900;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .fast-card h2 {
-      margin-bottom: 13px;
-      color: var(--navy);
-      font-size: 2rem;
-      line-height: 1.08;
-    }
-
-    .fast-card p {
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .detail-list {
-      margin: 20px 0 24px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .detail-list li {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 8px;
-      padding-block: 8px;
-      border-bottom: 1px solid var(--line);
-      color: #355057;
-      font-size: .92rem;
-      font-weight: 700;
-    }
-
-    .fast-card .button {
-      width: 100%;
-    }
-
-    .trust-strip {
-      position: relative;
-      z-index: 2;
-      margin-top: -24px;
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      overflow: hidden;
-      border-radius: 18px;
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .trust-item {
-      padding: 21px 24px;
-      border-right: 1px solid var(--line);
-    }
-
-    .trust-item:last-child {
-      border-right: 0;
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--navy);
-      font-size: .98rem;
-    }
-
-    .trust-item span {
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    section {
-      padding-block: 94px;
-    }
-
-    .section-kicker {
-      margin-bottom: 9px;
-      color: var(--teal);
-      font-size: .78rem;
-      font-weight: 900;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .section-heading {
-      max-width: 760px;
-      margin-bottom: 18px;
-      color: var(--navy);
-      font-size: clamp(2.15rem, 4.2vw, 3.75rem);
-      line-height: 1.06;
-    }
-
-    .section-intro {
-      max-width: 720px;
-      margin-bottom: 40px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .service-card {
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: 0 10px 30px rgba(7, 59, 76, .07);
-      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(12, 143, 138, .42);
-      box-shadow: var(--shadow);
-    }
-
-    .service-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      border-radius: 14px;
-      background: var(--aqua);
-      font-size: 1.35rem;
-    }
-
-    .service-card h3 {
-      margin-bottom: 9px;
-      color: var(--navy);
-      font-size: 1.2rem;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: .93rem;
-    }
-
-    .service-card a {
-      margin-top: auto;
-      color: var(--teal);
-      font-weight: 850;
-      text-decoration: none;
-    }
-
-    .service-card a:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .split-section {
-      background: var(--sand);
-    }
-
-    .split-grid {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      align-items: center;
-      gap: 70px;
-    }
-
-    .feature-photo {
-      position: relative;
-      min-height: 520px;
-      overflow: hidden;
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .feature-photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .feature-badge {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      padding: 18px 20px;
-      border-radius: 17px;
-      background: rgba(255, 255, 255, .94);
-      color: var(--navy);
-      font-weight: 850;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .16);
-      backdrop-filter: blur(8px);
-    }
-
-    .check-list {
-      display: grid;
-      gap: 12px;
-      margin: 28px 0 32px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .check-list li {
-      position: relative;
-      padding-left: 33px;
-      color: #355057;
-      font-weight: 700;
-    }
-
-    .check-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 23px;
-      height: 23px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--aqua);
-      color: var(--teal);
-      font-size: .76rem;
-      font-weight: 950;
-    }
-
-    .route-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 26px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .route-pills li {
-      padding: 8px 11px;
-      border: 1px solid #d8d0c0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .58);
-      color: #496066;
-      font-size: .82rem;
-      font-weight: 750;
-    }
-
-    .calculator-section {
-      background: var(--navy);
-      color: var(--white);
-    }
-
-    .calculator-section .section-kicker {
-      color: #8ee7df;
-    }
-
-    .calculator-section .section-heading {
-      color: var(--white);
-    }
-
-    .calculator-section .section-intro {
-      color: rgba(255, 255, 255, .72);
-    }
-
-    .calculator-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 26px;
-    }
-
-    .form-card,
-    .result-card {
-      padding: 30px;
-      border-radius: 24px;
-    }
-
-    .form-card {
-      background: var(--white);
-      color: var(--ink);
-    }
-
-    .result-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, .18);
-      background: rgba(255, 255, 255, .07);
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 7px;
-      color: #355057;
-      font-size: .83rem;
-      font-weight: 850;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      min-height: 50px;
-      padding: 12px 14px;
-      border: 1px solid #cddbd8;
-      border-radius: 12px;
-      background: var(--white);
-      color: var(--ink);
-    }
-
-    textarea {
-      min-height: 112px;
-      resize: vertical;
-    }
-
-    .form-card .button {
-      width: 100%;
-      margin-top: 16px;
-    }
-
-    .estimate-label {
-      color: #9adfd9;
-      font-size: .8rem;
-      font-weight: 900;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .estimate-total {
-      margin: 7px 0 8px;
-      color: var(--white);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3.1rem, 7vw, 5.8rem);
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .estimate-note {
-      color: rgba(255, 255, 255, .74);
-    }
-
-    .result-card .button {
-      align-self: flex-start;
-      margin-top: 16px;
-    }
-
-    .ride-types {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 38px;
-    }
-
-    .ride-type {
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--white);
-    }
-
-    .ride-type h3 {
-      color: var(--navy);
-    }
-
-    .ride-type p {
-      margin-bottom: 18px;
-      color: var(--muted);
-      font-size: .93rem;
-    }
-
-    .ride-type a {
-      color: var(--teal);
-      font-weight: 850;
-    }
-
-    .quote-section {
-      background:
-        linear-gradient(135deg, rgba(223, 245, 241, .64), rgba(251, 245, 233, .78));
-    }
-
-    .quote-shell {
-      display: grid;
-      grid-template-columns: .72fr 1.28fr;
-      gap: 48px;
-      padding: 48px;
-      border: 1px solid rgba(7, 59, 76, .1);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, .82);
-      box-shadow: var(--shadow);
-    }
-
-    .quote-copy .section-heading {
-      font-size: clamp(2.1rem, 4vw, 3.3rem);
-    }
-
-    .quote-copy p {
-      color: var(--muted);
-    }
-
-    .quote-tip {
-      padding: 17px;
-      border-radius: 15px;
-      background: var(--sand);
-      color: #51656a;
-      font-size: .89rem;
-    }
-
-    .quote-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .field-full {
-      grid-column: 1 / -1;
-    }
-
-    .quote-form .button {
-      grid-column: 1 / -1;
-      margin-top: 3px;
-    }
-
-    .review-callout {
-      padding-block: 48px;
-      background: var(--gold);
-    }
-
-    .review-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    .review-inner h2 {
-      margin-bottom: 5px;
-      color: #382600;
-      font-size: clamp(1.65rem, 3vw, 2.5rem);
-    }
-
-    .review-inner p {
-      margin-bottom: 0;
-      color: #5b420d;
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: .72fr 1.28fr;
-      gap: 64px;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    details {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--white);
-    }
-
-    summary {
-      position: relative;
-      padding: 20px 52px 20px 20px;
-      color: var(--navy);
-      font-weight: 850;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      position: absolute;
-      right: 20px;
-      top: 16px;
-      color: var(--teal);
-      font-size: 1.5rem;
-    }
-
-    details[open] summary::after {
-      content: "–";
-    }
-
-    details p {
-      padding: 0 20px 20px;
-      color: var(--muted);
-    }
-
-    .contact-section {
-      padding-block: 82px;
-      background: var(--navy);
-      color: var(--white);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 38px;
-    }
-
-    .contact-grid h2 {
-      margin-bottom: 12px;
-      color: var(--white);
-      font-size: clamp(2.3rem, 5vw, 4.2rem);
-      line-height: 1.02;
-    }
-
-    .contact-grid p {
-      max-width: 680px;
-      margin-bottom: 0;
-      color: rgba(255, 255, 255, .76);
-      font-size: 1.05rem;
-    }
-
-    .contact-actions {
-      display: grid;
-      gap: 10px;
-      min-width: 250px;
-    }
-
-    footer {
-      padding-block: 44px 92px;
-      background: #042d3a;
-      color: rgba(255, 255, 255, .72);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr .7fr .7fr;
-      gap: 40px;
-    }
-
-    .footer-brand {
-      color: var(--white);
-      font-weight: 900;
-      font-size: 1.05rem;
-    }
-
-    .footer-grid h3 {
-      margin-bottom: 12px;
-      color: var(--white);
-      font-size: .86rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .footer-grid a {
-      display: block;
-      margin-block: 7px;
-      color: rgba(255, 255, 255, .74);
-      text-decoration: none;
-    }
-
-    .footer-grid a:hover {
-      color: var(--white);
-    }
-
-    .copyright {
-      margin-top: 38px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, .12);
-      font-size: .82rem;
-    }
-
-    .mobile-actions {
-      display: none;
-    }
-
-    @media (max-width: 1100px) {
-      .desktop-nav {
-        position: fixed;
-        inset: 77px 0 auto;
-        display: none;
-        padding: 24px 18px 30px;
-        border-top: 1px solid var(--line);
-        background: var(--white);
-        box-shadow: 0 24px 50px rgba(7, 59, 76, .18);
-      }
-
-      .desktop-nav.open {
-        display: grid;
-        gap: 2px;
-      }
-
-      .desktop-nav > a:not(.button) {
-        padding: 12px 4px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .menu-toggle {
-        display: grid;
-        place-items: center;
-      }
-
-      .hero-grid,
-      .split-grid,
-      .calculator-grid,
-      .quote-shell,
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
-        gap: 34px;
-        padding-block: 66px;
-      }
-
-      .fast-card {
-        max-width: 560px;
-      }
-
-      .trust-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .trust-item:nth-child(2) {
-        border-right: 0;
-      }
-
-      .trust-item:nth-child(-n+2) {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .services-grid,
-      .ride-types {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .feature-photo {
-        min-height: 430px;
-      }
-
-      .split-copy {
-        order: -1;
-      }
-
-      .quote-shell {
-        gap: 28px;
-        padding: 34px;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .container {
-        width: min(100% - 26px, 1120px);
-      }
-
-      .brand-copy {
-        font-size: .92rem;
-      }
-
-      .brand-copy small {
-        display: none;
-      }
-
-      .brand-mark {
-        width: 43px;
-        height: 43px;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .hero-shade {
-        background:
-          linear-gradient(180deg, rgba(4, 37, 48, .78), rgba(4, 37, 48, .95)),
-          linear-gradient(90deg, rgba(4, 37, 48, .6), transparent);
-      }
-
-      .hero-grid {
-        padding: 58px 0 70px;
-      }
-
-      h1 {
-        font-size: clamp(2.65rem, 13vw, 4.1rem);
-      }
-
-      .hero-actions .button {
-        width: 100%;
-      }
-
-      .fast-card {
-        padding: 25px 22px;
-      }
-
-      .trust-strip {
-        margin-top: -18px;
-      }
-
-      .trust-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .trust-item {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .trust-item:last-child {
-        border-bottom: 0;
-      }
-
-      section {
-        padding-block: 70px;
-      }
-
-      .services-grid,
-      .ride-types {
-        grid-template-columns: 1fr;
-      }
-
-      .service-card {
-        min-height: 0;
-      }
-
-      .feature-photo {
-        min-height: 360px;
-      }
-
-      .field-grid,
-      .quote-form {
-        grid-template-columns: 1fr;
-      }
-
-      .field-full,
-      .quote-form .button {
-        grid-column: auto;
-      }
-
-      .form-card,
-      .result-card {
-        padding: 24px 21px;
-      }
-
-      .result-card {
-        min-height: 290px;
-      }
-
-      .quote-shell {
-        padding: 26px 21px;
-      }
-
-      .review-inner,
-      .contact-grid {
-        align-items: flex-start;
-        flex-direction: column;
-        display: flex;
-      }
-
-      .review-inner .button,
-      .contact-actions {
-        width: 100%;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      footer {
-        padding-bottom: 110px;
-      }
-
-      .mobile-actions {
-        position: fixed;
-        right: 9px;
-        bottom: 9px;
-        left: 9px;
-        z-index: 120;
-        display: grid;
-        grid-template-columns: .8fr 1.2fr;
-        gap: 8px;
-        padding: 8px;
-        border: 1px solid rgba(7, 59, 76, .12);
-        border-radius: 18px;
-        background: rgba(255, 255, 255, .96);
-        box-shadow: 0 16px 40px rgba(7, 59, 76, .24);
-        backdrop-filter: blur(12px);
-      }
-
-      .mobile-actions .button {
-        min-height: 50px;
-        padding-inline: 12px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  .floating-sms{position:fixed;right:16px;bottom:90px;z-index:1100;background:#12b76a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:900;text-decoration:none;box-shadow:0 10px 24px #0003}
-
-/* Bright, coastal colors with clear contrast and comfortable tap targets. */
-:root{--ink:#153c4a;--muted:#4a6872;--navy:#073f55;--navy-2:#075a6b;--teal:#007174;--aqua:#def8f1;--sand:#fff2df;--gold:#ffd166;--gold-dark:#734600;--line:#d5e7e2}
-body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top:5px solid #f77e6b}
-.hero{min-height:500px;padding-block:0;background:#087e86}.hero-shade{background:linear-gradient(90deg,rgba(2,75,93,.94),rgba(0,128,135,.58)),linear-gradient(0deg,rgba(3,65,80,.22),transparent)}
-.hero-grid{display:block;padding-block:80px}.hero-grid>div{max-width:810px}.hero .eyebrow{color:#b9fff0}.hero-lead{max-width:650px}
-.button-primary{background:#ffd166;color:#183845}.button-primary:hover{background:#ffe091}.button-teal{background:#007174;color:#fff}
-#services{background:linear-gradient(180deg,#fff9ec,#fff2df);padding-block:78px}.services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.service-card{border:1px solid #c9e9df;border-top:6px solid #16a89e;background:#e4fbf3;min-height:330px}.service-card:nth-child(2){border-top-color:#f47d69;background:#fff0e9}.service-card:nth-child(3){border-top-color:#ffca59;background:#fff7dd}
-.service-icon{background:#d6f8ef;color:#075d67}.service-card:nth-child(2) .service-icon{background:#ffebe4}.service-card:nth-child(3) .service-icon{background:#fff0c7}
-.card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto}.service-card .card-actions a{margin-top:0}.service-card .card-actions .button{color:#173845;background:#ffd166;padding:12px 18px}.service-card .card-actions .service-link{color:#006b73}
-.more-services{margin:28px 0 0;color:#355e67}.more-services a{color:#006b73;font-weight:800}
-.calculator-section{background:#dcf8f2;color:#153c4a}.calculator-section .section-kicker{color:#007174}.calculator-section .section-heading{color:#073f55}.calculator-section .section-intro{color:#476871}
-.result-card{background:#fff6df;color:#153c4a}.result-card .estimate-label,.result-card .estimate-note{color:#476871}.result-card .estimate-total{color:#075a6b}
-.quote-section{background:#fff8ed}.simple-quote{padding:36px;border-radius:24px;background:#e2f8f2;border:1px solid #bee7dd}.simple-quote h2{color:#073f55;margin-bottom:10px}.simple-quote p{max-width:760px;color:#3d626a}.simple-quote .hero-actions{margin-top:20px}
-.review-callout{background:#fff0df}.contact-section{background:#075a6b}.mobile-actions{grid-template-columns:1.2fr .8fr}
-@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:650px){.hero{min-height:auto}.hero-shade{background:linear-gradient(180deg,rgba(0,94,110,.80),rgba(0,91,106,.92))}.hero-grid{padding:60px 0 68px}.services-grid{grid-template-columns:1fr}.service-card{min-height:0}.service-card .card-actions{width:100%;margin-top:12px}.service-card .card-actions .button{width:100%}.simple-quote{padding:26px 20px}.mobile-actions{grid-template-columns:1.2fr .8fr}}
-
-</style>
-
-<title>St. Thomas Private Driver &amp; Cruise Taxi | Top Dog</title>
-<meta name="description" content="St. Thomas private driver, daily and weekly transportation, cruise port taxi and private island tours. Crown Bay, Havensight and STT airport pickup.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Thomas Taxi, STT Airport &amp; Cruise Pickup | Top Dog</title>
+<meta name="description" content="Book a private St. Thomas taxi from STT, Havensight or Crown Bay. Ask Top Dog about daily and weekly rides for up to six passengers, island tours and local trips.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://topdogtourandtaxi.com/">
-<meta property="og:title" content="St. Thomas Private Driver &amp; Cruise Taxi | Top Dog">
-<meta property="og:description" content="St. Thomas private driver, daily and weekly transportation, cruise port taxi and private island tours. Crown Bay, Havensight and STT airport pickup.">
+<meta property="og:title" content="St. Thomas Taxi, STT Airport &amp; Cruise Pickup | Top Dog">
+<meta property="og:description" content="Book a private St. Thomas taxi from STT, Havensight or Crown Bay. Ask Top Dog about daily and weekly rides for up to six passengers, island tours and local trips.">
 <meta property="og:url" content="https://topdogtourandtaxi.com/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Top Dog Tour &amp; Taxi">
+<meta property="og:image" content="https://topdogtourandtaxi.com/st-thomas-bay.webp">
+<meta name="theme-color" content="#fffaf0">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-mark.webp" type="image/webp">
+<link rel="preload" as="image" href="st-thomas-bay.webp" imagesrcset="st-thomas-bay-small.webp 680w, st-thomas-bay.webp 1200w" imagesizes="(max-width: 760px) 100vw, 50vw">
 
-
+<link rel="stylesheet" href="island.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": [
-    "TaxiService",
-    "LocalBusiness"
-  ],
-  "@id": "https://topdogtourandtaxi.com/#business",
-  "name": "Top Dog Tour & Taxi",
-  "url": "https://topdogtourandtaxi.com/",
-  "logo": "https://topdogtourandtaxi.com/logo-mark.webp",
-  "image": "https://topdogtourandtaxi.com/hero-st-thomas.webp",
-  "telephone": "+1-786-719-9870",
-  "email": "topdogtaxiandtoursstt@gmail.com",
-  "description": "St. Thomas private driver, daily and weekly transportation, cruise port taxi, private island tours and airport pickup.",
-  "priceRange": "$$",
-  "areaServed": {
-    "@type": "AdministrativeArea",
-    "name": "St. Thomas, U.S. Virgin Islands"
-  },
-  "serviceArea": {
-    "@type": "Place",
-    "name": "St. Thomas, USVI"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "St. Thomas Transportation Services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "STT Airport Pickup"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Cruise Port Transportation"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Private Taxi Service"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Private Island Tours"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Grocery Stops and Delivery"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Daily and Weekly Transportation",
-          "url": "https://topdogtourandtaxi.com/weekly-rates.html"
-        }
-      }
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "Do you offer taxi service from STT airport?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We offer private rides between Cyril E. King Airport and hotels, villas, vacation rentals and ferry terminals on St. Thomas. Groups of 4 or more need a custom quote for airport pickups and drop-offs."
+      "@type": [
+        "TaxiService",
+        "LocalBusiness"
+      ],
+      "@id": "https://topdogtourandtaxi.com/#business",
+      "name": "Top Dog Tour & Taxi",
+      "url": "https://topdogtourandtaxi.com/",
+      "logo": "https://topdogtourandtaxi.com/logo-mark.webp",
+      "image": "https://topdogtourandtaxi.com/st-thomas-bay.webp",
+      "telephone": "+1-786-719-9870",
+      "email": "topdogtaxiandtoursstt@gmail.com",
+      "areaServed": {
+        "@type": "Place",
+        "name": "St. Thomas, U.S. Virgin Islands"
+      },
+      "description": "Book a private St. Thomas taxi from STT, Havensight or Crown Bay. Ask Top Dog about daily and weekly rides for up to six passengers, island tours and local trips.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "St. Thomas transportation and activities",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/airport.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/airport.html#service",
+              "name": "STT airport pickups and drop-offs",
+              "url": "https://topdogtourandtaxi.com/airport.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/cruise-pickup.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/cruise-pickup.html#service",
+              "name": "Cruise pickup",
+              "url": "https://topdogtourandtaxi.com/cruise-pickup.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/local-rides.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/local-rides.html#service",
+              "name": "Local taxi rides",
+              "url": "https://topdogtourandtaxi.com/local-rides.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/tours.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/tours.html#service",
+              "name": "Private island tours",
+              "url": "https://topdogtourandtaxi.com/tours.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/grocery.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/grocery.html#service",
+              "name": "Grocery service",
+              "url": "https://topdogtourandtaxi.com/grocery.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/weekly-rates.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/weekly-rates.html#service",
+              "name": "Daily and weekly private driving",
+              "url": "https://topdogtourandtaxi.com/weekly-rates.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://topdogtourandtaxi.com/shore-fishing.html",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://topdogtourandtaxi.com/shore-fishing.html#service",
+              "name": "Nighttime shore fishing",
+              "url": "https://topdogtourandtaxi.com/shore-fishing.html",
+              "provider": {
+                "@id": "https://topdogtourandtaxi.com/#business"
+              }
+            }
+          }
+        ]
       }
     },
     {
-      "@type": "Question",
-      "name": "Do you pick up at the St. Thomas cruise ports?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Private cruise pickup is available from Crown Bay and Havensight for beaches, shopping, restaurants, island tours and other St. Thomas destinations."
+      "@type": "WebSite",
+      "@id": "https://topdogtourandtaxi.com/#page",
+      "url": "https://topdogtourandtaxi.com/",
+      "name": "St. Thomas Taxi, STT Airport & Cruise Pickup | Top Dog",
+      "description": "Book a private St. Thomas taxi from STT, Havensight or Crown Bay. Ask Top Dog about daily and weekly rides for up to six passengers, island tours and local trips.",
+      "about": {
+        "@id": "https://topdogtourandtaxi.com/#business"
+      },
+      "publisher": {
+        "@id": "https://topdogtourandtaxi.com/#business"
       }
     },
     {
-      "@type": "Question",
-      "name": "Is the ride private or shared?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Your booking is private for you and your party. It is not a shared public taxi run."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you charge extra for luggage?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Standard luggage is included with no separate bag fee."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I arrange several days of transportation?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Arrange daily or weekly transportation in St. Thomas for beaches, restaurants, grocery stores, excursions and other destinations based on your plans. Send your dates, group size, destinations and expected rides for a custom quote. Confirm the schedule and included trips before booking."
-      }
+      "@type": "FAQPage",
+      "@id": "https://topdogtourandtaxi.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is a taxi between STT and Red Hook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Between STT and Red Hook, the fare is $22 per paying passenger each way for groups of 1 to 3. Children under 7 ride free and count toward group size. Groups of 4 or more need a custom quote for airport pickups and drop-offs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do you meet cruise passengers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At Havensight, meet us at China King across from the cruise port. At Crown Bay, meet us at Scoops & Brews. Send your ship, date and all-aboard time when you ask for a pickup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the ride private or shared?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your ride is private. We pick up just you and the people in your group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a luggage fee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard luggage is included. Send your bag count so we can plan for space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do children ride free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Children under 7 ride free. Include them in your passenger count and send their ages when booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What’s included in a day of private driving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The daily rate covers four one-way trips for up to six passengers. Airport pickups and drop-offs are separate. A fifth trip or more costs extra. Late-night fees apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I move trips between days on a weekly plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The weekly rate covers up to six passengers. You can split four one-way trips per day across the week, such as two on Tuesday and six on Wednesday. Airport rides and your choice of one grocery delivery or one grocery stop are included. Late-night fees apply."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
-<style>
-#bookEstimate[hidden], #depositOptions[hidden], #depositPanel[hidden] { display:none }
-#estimateTotal.needs-quote, #total.needs-quote { font-size:clamp(1.45rem,4vw,2.2rem); line-height:1.15; overflow-wrap:anywhere }
-.calculator-grid > *, .field-grid > * { min-width:0 } .calculator-grid .field-grid .field:nth-child(-n+2){grid-column:1/-1}
-</style>
 </head>
-
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="container nav-shell">
-      <a class="brand" href="/" aria-label="Top Dog Tour and Taxi home">
-        <img class="brand-mark" src="logo-mark.webp" width="96" height="96" alt="">
-        <span class="brand-copy">
-          Top Dog Tour &amp; Taxi
-          <small>St. Thomas, USVI</small>
-        </span>
-      </a>
-
-      <nav class="desktop-nav" id="siteNav" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="cruise-pickup.html">Cruise pickup</a>
-        <a href="airport.html">Airport</a>
-        <a href="weekly-rates.html">Daily &amp; weekly</a>
-        <a class="button button-teal" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20">Text us</a>
-      </nav>
-
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">☰</button>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="hero-st-thomas.webp" width="1600" height="1200" alt="St. Thomas harbor and island view" fetchpriority="high">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="container hero-grid"><div>
-        <p class="eyebrow">Locally run · St. Thomas, USVI</p>
-        <h1 id="hero-title">St. Thomas Taxi &amp; Private Driver</h1>
-        <p class="hero-lead">Airport pickups, cruise port rides, island tours, and daily or weekly transportation—planned around your trip.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20">Text Us for a Quote</a>
-          <a class="button button-secondary" href="#services">See Our Services</a>
-        </div>
-        <ul class="benefit-row" aria-label="Service benefits"><li class="benefit">Private for your group</li><li class="benefit">No bag fees</li><li class="benefit">Children under 7 ride free</li></ul>
-      </div></div>
-    </section>
-
-    
-
-    <section id="services" aria-labelledby="services-title">
-      <div class="container">
-        <p class="section-kicker">Explore with Top Dog</p>
-        <h2 class="section-heading" id="services-title">How can we help you get around?</h2>
-        <p class="section-intro">Choose what you need, then text us your plans for a quote.</p>
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-icon" aria-hidden="true">☀</span>
-            <h3>Private Driving | Daily &amp; Weekly</h3>
-            <p>Plan private rides during your St. Thomas stay for beaches, shopping, restaurants and sightseeing. Ask about grocery stops at Cost-U-Less, The Market or PriceSmart.</p>
-            <div class="card-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20am%20interested%20in%20daily%20or%20weekly%20private%20driving%20in%20St.%20Thomas.%20Dates%3A%20%20Number%20of%20guests%3A%20%20Where%20we%20are%20staying%3A%20%20Plans%3A%20">Text Us for a Quote</a><a class="service-link" href="weekly-rates.html">Daily &amp; weekly details →</a></div>
-          </article>
-          <article class="service-card">
-            <span class="service-icon" aria-hidden="true">⚓</span>
-            <h3>Cruise Pickup &amp; Island Tours</h3>
-            <p>Arriving by cruise ship? Arrange private transportation from Havensight or Crown Bay for beaches, sightseeing and island tours.</p>
-            <div class="card-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20cruise%20pickup%20quote%20in%20St.%20Thomas.%20Ship%3A%20%20Date%3A%20%20Port%3A%20%20Number%20of%20guests%3A%20%20Plans%3A%20%20All-aboard%20time%3A%20">Text Us for a Quote</a><a class="service-link" href="cruise-pickup.html">Cruise pickup details →</a></div>
-          </article>
-          <article class="service-card" id="airport">
-            <span class="service-icon" aria-hidden="true">✈</span>
-            <h3>STT Airport Pickups &amp; Drop-offs</h3>
-            <p>Travel between Cyril E. King Airport and your hotel, villa, resort or ferry. Groups of 4 or more need a custom quote for airport pickups and drop-offs.</p>
-            <div class="card-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text Us for a Quote</a><a class="service-link" href="airport.html">Airport ride details →</a></div>
-          </article>
-        </div>
-        <p class="more-services">More ways to explore: <a href="local-rides.html">local rides</a> · <a href="tours.html">island tours</a> · <a href="grocery.html">grocery service</a></p>
-      </div>
-    </section>
-
-    
-
-    <section class="calculator-section" id="rates" aria-labelledby="rates-title">
-      <div class="container">
-        <p class="section-kicker">Airport rate estimator</p>
-        <h2 class="section-heading" id="rates-title">Estimate your STT airport ride</h2>
-        <p class="section-intro">Groups of 4 or more need a custom quote for airport pickups and drop-offs. Count everyone, including children under 7 who ride free. Red Hook is $22 per person each way for groups of 1 to 3.</p>
-
-        <div class="calculator-grid">
+<body class="td-page td-page-index">
+<a class="td-skip" href="#main">Skip to main content</a>
+<div class="td-top" role="banner">
+  <div class="td-wrap td-bar">
+   <a class="td-logo" href="/" aria-label="Top Dog Tour and Taxi home"><img src="logo-mark.webp" width="60" height="60" alt=""><span>Top Dog<small>Tour &amp; Taxi</small></span></a>
+   <nav class="td-desktop" aria-label="Main navigation"><a href="airport.html">Airport</a><a href="cruise-pickup.html">Cruise pickup</a><a href="weekly-rates.html">Daily &amp; weekly rates</a>
+     <details><summary>Explore <svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="td-drop"><a href="local-rides.html">Local rides</a><a href="tours.html">Island tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="price-calculator.html">Airport fare calculator</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a></div></details>
+   </nav>
+   
+   <a class="td-call" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span>786-719-9870</span></a>
+   <details class="td-mobile"><summary aria-label="Menu"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary>
+    <nav class="td-drop" aria-label="Mobile navigation"><a href="/">Home</a><a href="airport.html">Airport</a><a href="cruise-pickup.html">Cruise pickup</a><a href="weekly-rates.html">Daily &amp; weekly rates</a><a href="local-rides.html">Local rides</a><a href="tours.html">Island tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="price-calculator.html">Airport fare calculator</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a><a href="https://wa.me/17867199870">WhatsApp</a><a href="https://calendar.app.google/QhGbrGE2vqHfdK3t5">Booking calendar</a></nav>
+   </details>
+  </div>
+</div>
+<main id="main">
+<section class="td-mast" aria-labelledby="hero-title"><div class="td-wrap td-intro">
+ <div class="td-intro-copy">
+  <p class="td-overline td-loc"><svg class="td-sun" width="54" height="32" viewBox="0 0 54 32" aria-hidden="true" fill="none" stroke-linecap="round"><path fill="#f5ae32" d="M12 21a14 14 0 0 1 28 0Z"/><path d="M27 1v3M15 3l2 4M6 9l5 4m28-9-3 4m11 1-5 4M3 18l4 1m38 0 4-2" stroke="#e78525" stroke-width="2.4"/><path d="M2 23q6-3 12 0t12 0 12 0 13 0M9 28q4-2 8 0t10 0 10 0 8 0" stroke="#087268" stroke-width="2"/></svg>U.S. Virgin Islands</p>
+  <h1 id="hero-title">St. Thomas taxi <em>&amp; private driver</em></h1>
+  <p class="td-lead">From the airport to the Red Hook ferry, or from your villa to dinner and back, we’ll get you there. Book one ride, a day or a week.</p>
+  <div class="td-actions"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20Can%20I%20get%20a%20ride%20quote%3F%20Date%20and%20time%3A%20%20%20Pickup%3A%20%20%20Destination%3A%20%20%20Passengers%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text for a quote</span></a><a class="td-button td-plain" href="#daily-weekly"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><span class="">See rates</span></a></div>
+  <ul class="td-benefits"><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V3h6v4M7 20v2m10-2v2M9 11v5m6-5v5"/></svg>No bag fees</li><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 1 1 14 0v2m0-17a4 4 0 0 1 0 7m2 3q4 1 4 7"/></svg>Children under 7 ride free</li></ul>
+ </div>
+ <div class="td-scene"><div class="td-album" role="group" aria-label="St. Thomas photos"><figure><img src="st-thomas-bay.webp" alt="A sailboat in a turquoise bay below the green hills of St. Thomas" srcset="st-thomas-bay-small.webp 680w, st-thomas-bay.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" fetchpriority="high"><figcaption><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>St. Thomas, USVI</figcaption></figure><figure hidden><img src="hero-st-thomas.webp" alt="Charlotte Amalie harbor and hillside lights at dusk" loading="lazy"><figcaption><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Charlotte Amalie at dusk</figcaption></figure><figure hidden><img src="st-thomas-shore.webp" alt="A stretch of sand lined with palms on St. Thomas" loading="lazy"><figcaption><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Along the shore</figcaption></figure>
+  <div class="td-photo-nav" hidden><button type="button" data-step="-1" aria-label="Previous photo"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-step="1" aria-label="Next photo"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <span class="td-sr" role="status"></span></div><img class="td-flower" src="hibiscus.svg" width="282" height="246" alt="" aria-hidden="true"></div>
+ </div><div class="td-wave" aria-hidden="true"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1440 46"><path fill="currentColor" d="M0 22C200 -10 346 6 560 24S873 48 1080 23S1348 1 1440 16V46H0Z"/></svg></div></section>
+ <section id="daily-weekly" class="td-rates td-section" aria-labelledby="plans-title">
+  <div class="td-wrap">
+   <div class="td-row"><div><p class="td-overline"><span class="" data-en="Private rides for up to 6 passengers" data-es="Viajes privados para hasta 6 pasajeros">Private rides for up to 6 passengers</span></p>
+   <h2 id="plans-title" class="td-heading" data-en="Daily &amp; weekly rates" data-es="Tarifas diarias y semanales">Daily &amp; weekly rates</h2></div><a class="td-line" href="weekly-rates.html"><span class="">Compare daily &amp; weekly rides</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+   <div class="td-pair"><article class="td-plan" id="daily"><h3><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15h20M5 19h14M9 22h6M6 15a6 6 0 0 1 12 0M12 2v3M2 8l2 2m16 0 2-2M5 4l2 3m10 0 2-3"/></svg><span class="" data-en="Daily" data-es="Por día">Daily</span></h3><ul><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span class="" data-en="Four one-way trips in one day" data-es="Cuatro viajes de ida en un día">Four one-way trips in one day</span></li><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span class="" data-en="Extra charge starting with the fifth trip" data-es="Cargo adicional a partir del quinto viaje">Extra charge starting with the fifth trip</span></li><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span class="" data-en="Airport pickups and drop-offs are separate" data-es="Los traslados desde y hacia el aeropuerto se cobran por separado">Airport pickups and drop-offs are separate</span></li></ul>
+      <a class="td-line" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%E2%80%99d%20like%20a%20daily%20private%20driver%20quote%20in%20St.%20Thomas.%20Dates%3A%20%20%20Guests%3A%20%20%20Where%20we%E2%80%99re%20staying%3A%20%20%20Trips%20and%20stops%3A%20" aria-label="Request a daily quote"><span class="" data-en="Request a quote" data-es="Solicitar cotización">Request a quote</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article><article class="td-plan" id="weekly"><h3><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M8 16h3"/></svg><span class="" data-en="Weekly" data-es="Por semana">Weekly</span></h3><ul><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span class="" data-en="Four one-way trips per day to split across the week" data-es="Cuatro viajes de ida por día que puede distribuir a lo largo de la semana">Four one-way trips per day to split across the week</span></li><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span class="" data-en="Airport pickups and drop-offs included" data-es="Incluye traslados desde y hacia el aeropuerto">Airport pickups and drop-offs included</span></li><li><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg><span class="" data-en="One grocery delivery or one grocery stop included" data-es="Incluye una entrega de compras o una parada en el supermercado">One grocery delivery or one grocery stop included</span></li></ul>
+      <a class="td-line" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%E2%80%99d%20like%20a%20weekly%20private%20driver%20quote%20in%20St.%20Thomas.%20Dates%3A%20%20%20Guests%3A%20%20%20Where%20we%E2%80%99re%20staying%3A%20%20%20Trips%20and%20stops%3A%20" aria-label="Request a weekly quote"><span class="" data-en="Request a quote" data-es="Solicitar cotización">Request a quote</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></div>
+   <div class="td-terms">
+    <p><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M8 16h3"/></svg><span class="" data-en="On a weekly plan, you could take two trips on Tuesday and six on Wednesday. Trips beyond the weekly allowance cost extra." data-es="Con el plan semanal puede hacer dos viajes el martes y seis el miércoles. Los viajes que excedan el total semanal tienen un cargo adicional.">On a weekly plan, you could take two trips on Tuesday and six on Wednesday. Trips beyond the weekly allowance cost extra.</span></p>
+    <p><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="" data-en="Late-night fees apply to both plans. Ask us for the fee when you send your pickup times." data-es="Ambos planes tienen un recargo por viajes nocturnos. Consulte el importe al enviarnos los horarios.">Late-night fees apply to both plans. Ask us for the fee when you send your pickup times.</span></p>
+   </div>
+  </div></section><section class="td-services td-section" id="services" aria-labelledby="services-title"><div class="td-wrap">
+ <p class="td-overline">Around St. Thomas</p>
+ <h2 class="td-heading" id="services-title">Where can we take you?</h2>
+ <div class="td-tiles">
+ <article id="airport">
+   <a href="airport.html"><img src="airport-stt.webp" alt="Cyril E. King Airport runway on the waterfront" width="500" height="355" loading="lazy">
+   <h3>STT airport rides<svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3></a><p>For 1 to 3 passengers, Red Hook is $22 per person each way. Groups of 4 or more need a custom quote.</p></article>
+ <article>
+   <a href="cruise-pickup.html"><img src="hero-st-thomas.webp" alt="A cruise ship in Charlotte Amalie harbor at dusk" width="500" height="355" loading="lazy">
+   <h3>Cruise pickup<svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3></a><p>Meet at China King across from Havensight or Scoops &amp; Brews at Crown Bay. Tell us when you need to be back on board.</p></article>
+ <article>
+   <a href="tours.html"><img src="Slideshow-2.JPG" alt="The stone tower and garden at Blackbeard’s Castle" width="500" height="355" loading="lazy">
+   <h3>Private island tours<svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3></a><p>Take in the view from Drake’s Seat, stop for lunch in town, or spend the afternoon at the beach.</p></article>
+ </div>
+ <div class="td-other"><a class="td-line" href="local-rides.html"><span class="">Local taxi rides</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="td-line" href="grocery.html"><span class="">Groceries &amp; delivery</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="td-line" href="shore-fishing.html"><span class="">Shore fishing</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+ </div></section><section id="rates" class="td-estimator td-section" aria-labelledby="rates-title"><div class="td-wrap">
+ <div class="td-row"><h2 class="td-heading" id="rates-title">Estimate your airport fare</h2><a class="td-line" href="airport.html"><span class="">Airport fares &amp; deposits</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+ <p>Count everyone, including children under 7 who ride free. Airport pickups and drop-offs for 4 or more passengers need a custom quote.</p>
+ <div class="calculator-grid">
           <div class="form-card">
             <div class="field-grid">
               <div class="field"><label for="airportDirection">Airport trip</label><select id="airportDirection"><option value="pickup">Pickup from STT</option><option value="dropoff">Drop-off at STT</option></select></div>
@@ -1446,143 +294,42 @@ body{background:#fffaf4}.site-header{background:rgba(255,253,246,.98);border-top
               <div class="field"><label for="airportPeople">Total passengers</label><input id="airportPeople" type="number" min="1" value="2" inputmode="numeric" required></div>
               <div class="field"><label for="airportChildren">Children under 7 in group</label><input id="airportChildren" type="number" min="0" value="0" inputmode="numeric" required></div>
             </div>
-            <button class="button button-primary" id="calculateRate" type="button">Calculate airport rate</button>
+            <button class="td-button td-solid" id="calculateRate" type="button">Calculate airport rate</button>
           </div>
 
           <div class="result-card" aria-live="polite">
             <span class="estimate-label">Airport quote</span>
             <strong class="estimate-total" id="estimateTotal"></strong>
             <p class="estimate-note" id="estimateNote">Text us to confirm your airport fare.</p>
-            <a class="button button-primary" id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text This Trip for a Quote</a>
+            <a class="td-button td-solid" id="bookEstimate" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20need%20an%20STT%20airport%20quote.%20Pickup%20or%20drop-off%3A%20%20%20Date%20and%20time%3A%20%20%20Flight%3A%20%20%20Location%3A%20%20%20Passengers%3A%20%20%20Children%20under%207%3A%20%20%20Bags%3A%20">Text This Trip for a Quote</a>
           </div>
         </div>
-      </div>
-    </section>
-
-
-    
-
-    <section class="quote-section" id="quote" aria-labelledby="quote-title">
-      <div class="container"><div class="simple-quote">
-        <p class="section-kicker">Let’s plan your ride</p>
-        <h2 class="section-heading" id="quote-title">Text us your trip details</h2>
-        <p>Send your date, group size, pickup location and plans. For airport rides, include your flight; for cruises, include your ship and all-aboard time.</p>
-        <div class="hero-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20">Text Us for a Quote</a><a class="button button-secondary" href="https://wa.me/17867199870" target="_blank" rel="noopener">WhatsApp</a><a class="button button-secondary" href="https://calendar.app.google/QhGbrGE2vqHfdK3t5" target="_blank" rel="noopener">Booking Calendar</a></div>
-      </div></div>
-    </section>
-
-    <aside class="review-callout" aria-labelledby="review-title">
-      <div class="container review-inner">
-        <div>
-          <h2 id="review-title">Already rode with Top Dog?</h2>
-          <p>An honest Google review helps other St. Thomas visitors find this local business.</p>
-        </div>
-        <a class="button button-secondary" href="https://www.google.com/search?q=Top+Dog+Tour+and+Taxi+St+Thomas+reviews" target="_blank" rel="noopener">Find us on Google</a>
-      </div>
-    </aside>
-
-    <section id="faq" aria-labelledby="faq-title">
-      <div class="container faq-grid">
-        <div>
-          <p class="section-kicker">Frequently asked questions</p>
-          <h2 class="section-heading" id="faq-title">Before you book</h2>
-          <p class="section-intro">For the fastest answer about a specific route, send your date, time, pickup, destination and group size.</p>
-        </div>
-
-        <div class="faq-list">
-          <details>
-            <summary>Do you offer taxi service from STT airport?</summary>
-            <p>Yes. We offer private rides between Cyril E. King Airport and hotels, villas, vacation rentals and ferry terminals on St. Thomas. Groups of 4 or more need a custom quote for airport pickups and drop-offs.</p>
-          </details>
-          <details>
-            <summary>Do you pick up at Crown Bay and Havensight?</summary>
-            <p>Yes. Send your cruise ship name, arrival date, preferred pickup time, passenger count and plans for the day.</p>
-          </details>
-          <details>
-            <summary>Is the ride private or shared?</summary>
-            <p>Your booking is private for you and your party. It is not a shared public taxi run.</p>
-          </details>
-          <details>
-            <summary>Do you charge a luggage fee?</summary>
-            <p>No. Standard luggage is included without a separate bag fee. Please tell us how many bags you have so the right amount of space is available.</p>
-          </details>
-          <details>
-            <summary>Do children ride free?</summary>
-            <p>Children under 7 ride free with a private transportation booking. Please share the children’s ages when booking.</p>
-          </details>
-          <details>
-            <summary>Can I arrange several days of transportation?</summary>
-            <p>Yes. Arrange daily or weekly transportation in St. Thomas for beaches, restaurants, grocery stores, excursions and other destinations based on your plans. Send your dates, group size, destinations and expected rides for a custom quote. Confirm the schedule and included trips before booking.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div>
-          <h2 id="contact-title">Ready for your ride?</h2>
-          <p>Call, text or WhatsApp Top Dog Tour &amp; Taxi for private transportation in St. Thomas, U.S. Virgin Islands.</p>
-        </div>
-        <div class="contact-actions"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20">Text 786-719-9870</a><a class="button button-outline" href="tel:+17867199870">Call</a><a class="button button-outline" href="https://wa.me/17867199870" target="_blank" rel="noopener">WhatsApp</a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-brand">Top Dog Tour &amp; Taxi</p>
-          <p>Private taxi service, airport pickup, cruise transportation, island tours and local rides in St. Thomas, USVI.</p>
-        </div>
-        <div>
-          <h3>Services</h3>
-          <a href="airport.html">Airport pickup</a>
-          <a href="cruise-pickup.html">Cruise pickup</a>
-          <a href="local-rides.html">Local rides</a>
-          <a href="tours.html">Island tours</a>
-          <a href="grocery.html">Grocery service</a>
-          <a href="weekly-rates.html">Daily &amp; weekly packages</a>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <a href="tel:+17867199870">786&#8209;719&#8209;9870</a>
-          <a href="https://wa.me/17867199870" target="_blank" rel="noopener">WhatsApp Top Dog</a>
-          <a href="mailto:topdogtaxiandtoursstt@gmail.com">topdogtaxiandtoursstt@gmail.com</a>
-          <a href="https://calendar.app.google/QhGbrGE2vqHfdK3t5" target="_blank" rel="noopener">Booking calendar</a>
-        </div>
-      </div>
-      <div class="copyright">© 2026 Top Dog Tour &amp; Taxi · Service area: St. Thomas, U.S. Virgin Islands</div>
-    </div>
-  </footer>
-
-  <nav class="mobile-actions" aria-label="Quick contact"><a class="button button-primary" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20">Text Us</a><a class="button button-secondary" href="tel:+17867199870">Call</a></nav>
-
-  <script>
-    const menuButton = document.getElementById("menuToggle");
-    const siteNav = document.getElementById("siteNav");
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = siteNav.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-      menuButton.textContent = isOpen ? "×" : "☰";
-      document.body.classList.toggle("menu-open", isOpen);
-    });
-
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open menu");
-        menuButton.textContent = "☰";
-        document.body.classList.remove("menu-open");
-      });
-    });
-
-  </script>
-  <script src="airport-quote.js?v=2"></script>
+ <p class="td-related">Popular routes <a href="stt-airport-to-red-hook.html">Red Hook ferry</a> <a href="stt-airport-to-magens-bay.html">Magens Bay &amp; Peterborg</a></p></div></section><section class="td-faq td-section" id="faq" aria-labelledby="faq-title"><div class="td-wrap td-faq-grid"><div>
+   <h2 id="faq-title" class="td-heading">Before you book</h2><a class="td-line" href="https://wa.me/17867199870"><span class="">Ask us on WhatsApp</span><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+   </div><div><details><summary><span class="">How much is a taxi between STT and Red Hook?</span></summary><p class="">Between STT and Red Hook, the fare is $22 per paying passenger each way for groups of 1 to 3. Children under 7 ride free and count toward group size. Groups of 4 or more need a custom quote for airport pickups and drop-offs.</p></details>
+<details><summary><span class="">Where do you meet cruise passengers?</span></summary><p class="">At Havensight, meet us at China King across from the cruise port. At Crown Bay, meet us at Scoops &amp; Brews. Send your ship, date and all-aboard time when you ask for a pickup.</p></details>
+<details><summary><span class="">Is the ride private or shared?</span></summary><p class="">Your ride is private. We pick up just you and the people in your group.</p></details>
+<details><summary><span class="">Is there a luggage fee?</span></summary><p class="">Standard luggage is included. Send your bag count so we can plan for space.</p></details>
+<details><summary><span class="">Do children ride free?</span></summary><p class="">Children under 7 ride free. Include them in your passenger count and send their ages when booking.</p></details>
+<details><summary><span class="">What’s included in a day of private driving?</span></summary><p class="">The daily rate covers four one-way trips for up to six passengers. Airport pickups and drop-offs are separate. A fifth trip or more costs extra. Late-night fees apply.</p></details>
+<details><summary><span class="">Can I move trips between days on a weekly plan?</span></summary><p class="">The weekly rate covers up to six passengers. You can split four one-way trips per day across the week, such as two on Tuesday and six on Wednesday. Airport rides and your choice of one grocery delivery or one grocery stop are included. Late-night fees apply.</p></details>
+</div></div></section><section class="td-contact td-section" id="quote"><div class="td-wrap td-row"><div>
+ <h2 id="contact-title" class="td-heading">Tell us where to meet you</h2>
+ <p>Send your dates, how many people are coming, and where you’d like to go.</p></div><div class="td-actions"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20Can%20I%20get%20a%20ride%20quote%3F%20Date%20and%20time%3A%20%20%20Pickup%3A%20%20%20Destination%3A%20%20%20Passengers%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text us</span></a><a class="td-button td-outline" href="https://wa.me/17867199870"><span class="">WhatsApp</span></a></div></div></section>
+</main>
+<footer class="td-foot">
+ <div class="td-wrap">
+  <div class="td-columns">
+    <div><a class="td-logo" href="/" aria-label="Top Dog Tour and Taxi home"><img src="logo-mark.webp" width="60" height="60" alt=""><span>Top Dog<small>Tour &amp; Taxi</small></span></a><p>Private rides on St. Thomas<br>U.S. Virgin Islands</p><a href="https://www.google.com/search?q=Top+Dog+Tour+and+Taxi+St+Thomas+reviews">Find us on Google</a></div>
+    <div><strong>Plan your rides</strong><a href="weekly-rates.html">Daily &amp; weekly rates</a><a href="airport.html">Airport transportation</a><a href="price-calculator.html">Airport fare calculator</a><a href="cruise-pickup.html">Cruise pickup</a><a href="local-rides.html">Local rides</a></div>
+    <div><strong>On the island</strong><a href="tours.html">Private tours</a><a href="grocery.html">Grocery service</a><a href="shore-fishing.html">Shore fishing</a><a href="cruise-schedule.html">Cruise schedule</a><a href="about.html">About Top Dog</a></div>
+    <div><strong>Get in touch</strong><a href="tel:+17867199870">786-719-9870</a><a href="https://wa.me/17867199870">WhatsApp</a><a href="mailto:topdogtaxiandtoursstt@gmail.com">topdogtaxiandtoursstt@gmail.com</a><a href="https://calendar.app.google/QhGbrGE2vqHfdK3t5">Booking calendar</a></div>
+  </div>
+  <div class="td-copy">© 2026 Top Dog Tour &amp; Taxi</div>
+ </div>
+</footer>
+<nav class="td-dock" aria-label="Quick contact"><a class="td-button td-solid" href="sms:+17867199870?body=Hi%20Top%20Dog%21%20I%20would%20like%20a%20transportation%20quote%20in%20St.%20Thomas.%20Date%3A%20%20Number%20of%20guests%3A%20%20Pickup%20location%3A%20%20Plans%3A%20"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.7 8.7 0 0 1-9 8.5c-1.4 0-3-.3-4.2-.9L3 21l1.4-5.1A8.2 8.2 0 0 1 3 11.5 8.7 8.7 0 0 1 12 3a8.7 8.7 0 0 1 9 8.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span class="">Text us</span></a><a class="td-button td-outline" href="tel:+17867199870"><svg class="td-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 2a16 16 0 0 0 6 6l2-2 5 2v3c0 1.5-1.3 2.3-2.8 2C9 19.1 4.9 15 3 5.8 2.7 4.3 3.5 3 5 3Z"/></svg><span class="">Call</span></a><a href="https://wa.me/17867199870">WhatsApp</a></nav>
+<script src="coast.js" defer></script>
+<script src="airport-quote.js?v=3"></script>
 </body>
 </html>
-

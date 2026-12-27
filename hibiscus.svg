@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 246" fill="none">
+<defs>
+ <g id="sprig">
+  <path fill="#0c6758" d="M1 0Q-14-28-17-53l15 15-16-23q1-23 7-37l9 27-6-33 11-32q13 26 15 51L8-70l11-9q9 52-18 79Z"/>
+  <path stroke="#9aba77" stroke-width="1.45" d="M1 0Q-4-68 3-122M0-43l-12-26M-1-31l16-29M0-60l11-26"/>
+ </g>
+ <g id="frond">
+   <path d="M0 0Q35-87 124-113Q97-85 71-75l24-4Q72-55 46-50l22-3Q48-34 29-30l17-2Q29-12 0 0Z" fill="#248476"/>
+   <path d="M0 0Q5-28 20-53L19-39Q29-73 58-85L45-66Q64-96 90-102L76-85Q94-106 124-113Q46-56 0 0Z" fill="#08524a"/>
+   <path d="M-6 7Q43-65 117-108" stroke="#7db180" stroke-width="1.7"/>
+ </g>
+ <g id="petal">
+   <path d="M-4 4C-24-8-38-19-34-37Q-39-49-26-54Q-27-61-15-60Q-7-71 4-61C14-67 20-62 21-56Q36-58 32-43Q42-30 26-17C27-5 11 4-4 4" fill="currentColor"/>
+   <path d="M0 0Q-20-6-28-24L-8-11-12-28-4-14 2-28 4-13 21-31Q14-8 0 0" fill="#ab2d27" opacity=".75"/>
+   <path stroke="#ffb070" stroke-width="1.5" stroke-linecap="round" d="M-9-22Q-16-31-18-40M-4-31L-4-51M10-26Q18-36 19-43"/>
+ </g>
+</defs>
+<use href="#frond" transform="translate(128 162) rotate(-11) scale(1.04)"/>
+<use href="#sprig" transform="translate(131 157) rotate(-30) scale(1 1.15)"/>
+<use href="#sprig" transform="translate(134 160) rotate(5) scale(.83)"/>
+<use href="#frond" transform="translate(135 158) rotate(40) scale(.83)"/>
+<use href="#sprig" transform="translate(109 171) rotate(-65) scale(.85)"/>
+<use href="#frond" transform="translate(139 168) rotate(63) scale(.83)"/>
+<use href="#sprig" transform="translate(143 151) rotate(139) scale(.83)"/>
+<use href="#sprig" transform="translate(124 159) rotate(-124) scale(.94)"/>
+<use href="#sprig" transform="translate(125 154) rotate(-161) scale(.69)"/>
+<g transform="translate(119 153) rotate(12) scale(1.06)">
+ <use href="#petal" color="#fb8759" transform="rotate(-12)"/>
+ <use href="#petal" color="#ea5136" transform="rotate(59)"/>
+ <use href="#petal" color="#ff724d" transform="rotate(131)"/>
+ <use href="#petal" color="#e85239" transform="rotate(204)"/>
+ <use href="#petal" color="#fa6744" transform="rotate(275)"/>
+ <circle r="9" fill="#a12226"/>
+ <path d="M2 1Q-16-10-48-67" stroke="#ffb537" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-51-59l12 6m-5-7 4-7m-4 9-12-7" stroke="#ffca40" stroke-width="2"/>
+ <g fill="#ffcf38"><circle cx="-50" cy="-70" r="4"/><circle cx="-56" cy="-65" r="3.6"/><circle cx="-51" cy="-59" r="3.2"/><circle cx="-42" cy="-69" r="3.1"/><circle cx="-36" cy="-62" r="3"/><circle cx="-46" cy="-51" r="3.8"/></g>
+</g>
+</svg>
