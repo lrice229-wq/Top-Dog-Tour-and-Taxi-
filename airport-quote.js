@@ -13,7 +13,7 @@
   const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
   const customFrom = 4;
   const minimumFare = 40;
-  const depositAmount = 20;
+  const depositRate = 0.20;
 
   function refresh() {
     const es = document.documentElement.lang === 'es';
@@ -87,15 +87,18 @@
         (free ? ' + ' + free + t(' under 7 free', ' menores de 7 gratis') : '');
       if (roundTrip) details += ' = ' + money(oneWay) + t(' each way', ' por trayecto');
       if (discount) {
-        const balance = money(subtotal - savings - depositAmount);
+        const discountedCents = Math.round((subtotal - savings) * 100);
+        const depositCents = Math.round(subtotal * 100 * depositRate);
+        const depositAmount = depositCents / 100;
+        const balance = money((discountedCents - depositCents) / 100);
         details += (roundTrip ? t('\nRound trip ', '\nIda y vuelta ') : ' = ') + money(subtotal) +
           t('\nYou save 10% (', '\nAhorro del 10% (') + money(savings) + ')' +
           t('\nDiscounted total ', '\nTotal con descuento ') + amount +
-          t('\nDeposit after confirmation ', '\nDepósito tras la confirmación ') + money(depositAmount) +
+          t('\n20% deposit after confirmation ', '\nDepósito del 20% tras la confirmación ') + money(depositAmount) +
           t('\nBalance after deposit ', '\nSaldo después del depósito ') + balance;
-        message += t('I’d like the $20 deposit option. Estimated total after 10% off: ',
-                     'Me interesa el depósito de $20. Total estimado con el 10% de descuento: ') +
-          amount + t('. Balance after deposit: ', '. Saldo después del depósito: ') + balance + '. ';
+        message += t('I’d like the 20% deposit option. Estimated total after 10% off: ',
+                     'Me interesa el depósito del 20%. Total estimado con el 10% de descuento: ') +
+          amount + t('. Deposit: ', '. Depósito: ') + money(depositAmount) + t('. Balance after deposit: ', '. Saldo después del depósito: ') + balance + '. ';
       } else {
         if (deposit) {
           details += eligible
