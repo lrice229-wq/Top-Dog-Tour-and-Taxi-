@@ -130,7 +130,7 @@ def validate_page(path: Path) -> list[str]:
 
 
 def validate_airport_fares() -> list[str]:
-    """Check that the visible price list and all three calculators agree."""
+    """Check that the visible price list and both airport calculators agree."""
     errors = []
     source = (ROOT / "airport.html").read_text(encoding="utf-8")
     table = re.search(r'<table class="td-fares">(.*?)</table>', source, re.DOTALL)
@@ -150,7 +150,10 @@ def validate_airport_fares() -> list[str]:
         fares[name] = prices[0]
     if not fares:
         return errors + ["airport.html: no fare rows found"]
-    for page in ("index.html", "price-calculator.html", "airport.html"):
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    if 'href="price-calculator.html"' not in home or 'id="airportDirection"' in home:
+        errors.append("index.html: link to the dedicated airport calculator")
+    for page in ("price-calculator.html", "airport.html"):
         source = (ROOT / page).read_text(encoding="utf-8")
         menu = re.search(r'<select id="(?:airportZone|destination)"[^>]*>(.*?)</select>', source, re.DOTALL)
         if not menu:

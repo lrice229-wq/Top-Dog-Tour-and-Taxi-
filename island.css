@@ -349,3 +349,49 @@ body.td-page{margin:0;padding:0;background:var(--td-shell);color:var(--td-ink);f
 .td-page .td-clock{font-size:14px;line-height:1.5;color:var(--td-text);margin:14px 0;max-width:48em}
 .td-page .td-clock a{font-weight:700;color:var(--td-teal);text-underline-offset:3px}
 .td-page-grocery #breakdown{white-space:pre-line}
+
+
+/* Trip planning and service comparison */
+.td-page .td-languages button{min-width:44px;min-height:44px}
+.td-page .td-intro .td-actions .td-button{font-size:16px}
+.td-page .trip-block{background:var(--td-shell);padding:clamp(32px,4vw,62px) 0;color:var(--td-ink);border-top:1px solid var(--td-rule)}
+.td-page :is(#reviews,#daily-weekly.trip-block,#request){background:#e7f4ef}
+.td-page #reviews{padding:18px 0;text-align:center}
+.td-page .trip-block p{color:var(--td-text);font:400 17px/1.55 var(--td-type);max-width:72ch;margin:14px 0 20px}
+.td-page .trip-block .td-tiles p{margin:8px 0}
+.td-page .trip-block .td-line{text-decoration:underline;text-underline-offset:4px;color:var(--td-teal)}
+.td-page .trip-block .td-heading{max-width:23ch}
+.td-page .td-tiles.four,.trip-rates{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trip-grid,.trip-rates{display:grid;gap:16px;margin:24px 0}
+.trip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trip-rates article,.trip-form{padding:clamp(16px,2vw,28px);background:#fffdf7;border:1px solid #bad5ce;border-radius:18px;min-width:0}
+.td-page .trip-rates h3{font:400 26px/1.2 var(--td-serif);margin:0}
+.td-page .trip-rates p{margin:8px 0;font-size:16px}
+.trip-rates strong{color:var(--td-teal)}
+.trip-grid label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;gap:8px;font-weight:700}
+.trip-grid input,.trip-grid select{box-sizing:border-box;border-color:#58827b}
+.trip-form output,.trip-review pre{display:block;white-space:pre-wrap;font:700 18px/1.55 var(--td-type);margin:0 0 16px;overflow-wrap:anywhere}
+.trip-review pre{font-size:16px;font-weight:400;margin-top:20px}
+.trip-form .td-button{max-width:100%;white-space:normal}
+.td-page .trip-block :is(.td-actions,.td-ride-links){flex-wrap:wrap}
+.td-page #tourRequest{margin-top:12px}
+.td-page :is(.trip-block,#tour-price,.trip-review){scroll-margin-top:105px}
+@media(max-width:1240px){
+ .td-bar .td-desktop{display:none}
+ .td-bar .td-mobile{display:block}
+ .td-page .td-top .td-logo{margin-right:auto}
+ .td-page .td-tiles.four,.trip-rates,.trip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .td-page .td-tiles.four,.trip-grid,.trip-rates{grid-template-columns:minmax(0,1fr)}
+ .td-page .trip-block p{font-size:16px}
+ .td-page .trip-form .td-button{width:100%}
+ .td-page .td-top .td-call{display:none}
+ .td-page .td-top .td-bar{gap:4px}
+ .td-page .trip-block .td-heading{font-size:clamp(30px,8vw,40px)}
+ .td-page .td-dock a{min-width:0}
+}
+@media(max-width:370px){
+ .td-page .td-top .td-logo img{display:none}
+ .td-page .td-dock svg{display:none}
+}
