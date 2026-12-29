@@ -16,13 +16,18 @@ if(typeof module!=='undefined')module.exports=rideEstimate;
 if(typeof document!=='undefined')(()=>{
  const el=id=>document.getElementById(id), form=el('rideForm'), t=(a,b)=>document.documentElement.lang==='es'?b:a;
  const controls=[...form.querySelectorAll('input,select')];
+ const stay=new URLSearchParams(location.search).get('resort');
+ if(stay==='sapphire-beach'||stay==='margaritaville'){
+   el('area').value='6-25';
+   el('hotel').value=stay==='sapphire-beach'?'Sapphire Beach':'Margaritaville Vacation Club';
+ }
  const selected=new URLSearchParams(location.search).get('service');
- if(['airport','local','tour','cruise','daily','weekly'].includes(selected))el('service').value=selected;
+ if(['airport','local','driver','tour','cruise','daily','weekly'].includes(selected))el('service').value=selected;
  const astToday=()=>new Date(Date.now()-14400000).toISOString().slice(0,10);
  const value=x=>x.tagName==='SELECT'?x.selectedOptions[0].textContent:x.value.trim().replace(/\s+/g,' ');
  const reference='TD-'+crypto.randomUUID().slice(0,8).toUpperCase();
  function refresh(){
-  const type=el('service').value,round=['airport','local','cruise'].includes(type)&&el('round').value==='yes';
+  const type=el('service').value,round=['airport','local','driver','cruise'].includes(type)&&el('round').value==='yes';
   for(const x of controls){
    const rules=x.closest('label').dataset.when;
    x.disabled=!!rules&&!(rules.split(' ').includes(type)||(rules==='return'&&round));
@@ -50,9 +55,11 @@ if(typeof document!=='undefined')(()=>{
    dt.textContent=x.closest('label').querySelector('span').textContent;
    dd.textContent=value(x);dl.append(dt,dd);
    const label={date:'Pickup date',time:'Pickup AST',count:'Passengers',kids:'Under 7',zone1:'Origin zone',zone2:'Destination zone',backDate:'Return date',backTime:'Return AST',end:'Last day',aboard:'All aboard (ship time)'}[x.id]||x.id[0].toUpperCase()+x.id.slice(1);
-   rows.push(label+': '+value(x));
+   rows.push(label+': '+(x.id==='notes' && v.service==='driver' ? 'Private driver request. '+value(x) : value(x)));
   }
-  const subject='Ride request '+reference+' '+v.service+' '+v.date;
+  if(v.service==='driver' && !v.notes)rows.push('Notes: Private driver request.');
+  const requestType=v.service==='driver'?'local':v.service;
+  const subject='Ride request '+reference+' '+requestType+' '+v.date;
   const body=[subject,'Language: '+document.documentElement.lang,...rows,'Base estimate: '+(amount?'USD '+amount:'Quote'),'End '+reference].join('\n');
   el('mail').href='mailto:topdogtaxiandtoursstt@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   el('sms').href='sms:+17867199870?body='+encodeURIComponent(body);

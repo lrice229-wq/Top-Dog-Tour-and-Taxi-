@@ -92,3 +92,22 @@
     if (event.persisted && (preferred === 'en' || preferred === 'es')) applyLanguage(preferred);
   });
 })();
+
+// Show the mobile shortcuts once the main buttons have scrolled out of view.
+(() => {
+ const actions=document.querySelector('.shore-buttons'), dock=document.querySelector('.td-dock');
+ if(actions && dock && 'IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{dock.hidden=entry.isIntersecting || entry.boundingClientRect.top>0;},{rootMargin:'-70px 0px 0px 0px'}).observe(actions);
+ }
+})();
+function openDestination(){
+ const key=location.hash.slice(1);
+ const to={'rates':'rates.html','daily-weekly':'weekly-rates.html','daily':'weekly-rates.html#daily','weekly':'weekly-rates.html#weekly','airport':'airport.html','alex':'about.html#alex','guest-reviews':'about.html#guest-reviews','faq':'faq.html','quote':'request.html'};
+ if(document.body.classList.contains('td-page-index')&&Object.hasOwn(to,key)&&!window.previewSearch){location.replace(to[key]);return}
+ const node=document.getElementById(key);
+ if(!node)return;
+ for(let parent=node.parentElement;parent;parent=parent.parentElement)if(parent.matches('details'))parent.open=true;
+ requestAnimationFrame(()=>node.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',openDestination);
+openDestination();
