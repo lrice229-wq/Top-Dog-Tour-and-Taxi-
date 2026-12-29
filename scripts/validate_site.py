@@ -150,7 +150,7 @@ def validate_airport_fares() -> list[str]:
         fares[name] = prices[0]
     if not fares:
         return errors + ["airport.html: no fare rows found"]
-    for page in ("index.html", "price-calculator.html", "airport.html"):
+    for page in ("price-calculator.html", "airport.html"):
         source = (ROOT / page).read_text(encoding="utf-8")
         menu = re.search(r'<select id="(?:airportZone|destination)"[^>]*>(.*?)</select>', source, re.DOTALL)
         if not menu:
@@ -160,6 +160,17 @@ def validate_airport_fares() -> list[str]:
         rates = {unescape(text.split(" — ")[0]): int(price) for price, text in options}
         if rates != fares or len(options) != len(fares):
             errors.append(f"{page}: airport destinations or rates differ from the fare table")
+    # The homepage now links to the calculator. Check the ride request's
+    # airport select too, so all three entry points remain consistent.
+    request = (ROOT / "request.html").read_text(encoding="utf-8")
+    menu = re.search(r'<select id="area"[^>]*>(.*?)</select>', request, re.DOTALL)
+    if not menu:
+        errors.append("request.html: missing airport destinations")
+    else:
+        options = re.findall(r'<option value="\d+-(\d+)"[^>]*>([^<]+)</option>', menu[1])
+        rates = {unescape(text): int(price) for price, text in options}
+        if rates != fares or len(options) != len(fares):
+            errors.append("request.html: airport destinations or rates differ from the fare table")
     return errors
 
 
@@ -215,3 +226,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
