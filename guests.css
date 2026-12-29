@@ -1,0 +1,25 @@
+/* Guest excerpts and driver introduction */
+.td-page .guest-bar{background:var(--td-dark);color:var(--td-shell);padding:15px 0}
+.guest-bar .td-wrap,.guest-links{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.guest-bar b,.guest-stars{color:var(--td-mango)}
+.td-page .guest-bar a,.td-page .guest-link{font:700 16px/1.45 var(--td-type);text-decoration:underline;text-underline-offset:4px}
+.td-page .guest-link{color:var(--td-teal)}
+.td-page .guest-area{background:var(--td-shell);padding:clamp(32px,5vw,72px) 0;text-align:left}
+.td-page .guest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}
+.td-page .guest-note{display:flex;flex-direction:column;align-items:flex-start;gap:15px;padding:clamp(20px,2.4vw,32px);background:var(--td-dark);color:white;border-radius:20px;margin:0;min-width:0;text-align:left}
+.td-page .guest-stars{font:20px/1.1 Arial,sans-serif;letter-spacing:3px}
+.td-page .guest-note blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font:400 clamp(20px,1.55vw,24px)/1.38 var(--td-serif);letter-spacing:-.01em}
+.td-page .guest-note figcaption{color:var(--td-water);font:400 15px/1.5 var(--td-type);margin-top:auto}
+.td-page .guest-note a{color:inherit;text-underline-offset:3px}
+.td-page .guest-split{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,5vw,75px);align-items:center}
+.td-page .guest-bio p{font:400 18px/1.58 var(--td-type);color:var(--td-text);margin:14px 0 18px}
+.td-page .guest-bio .guest-tag{font:700 13px/1.5 var(--td-type);text-transform:uppercase;letter-spacing:.12em;color:var(--td-coral);margin:0 0 10px}
+.td-page .guest-single{padding:24px 0;background:var(--td-shell)}
+.td-page .guest-single .guest-note{max-width:980px;margin:auto}
+.td-page .guest-single blockquote{font-size:clamp(22px,2.2vw,30px)}
+@media(max-width:820px){
+ .td-page .guest-grid,.td-page .guest-split{grid-template-columns:minmax(0,1fr);gap:14px}
+ .td-page .guest-bar .td-wrap{justify-content:center;text-align:center;gap:5px 20px;font-size:15px}
+ .td-page .guest-note{gap:12px}
+ .td-page .guest-bio p{font-size:17px}
+}
