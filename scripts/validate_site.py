@@ -26,6 +26,7 @@ class PageParser(HTMLParser):
         self.ids: list[str] = []
         self.local_refs: list[str] = []
         self.robots = 0
+        self.noindex = False
         self.titles = 0
         self.translation_errors: list[str] = []
 
@@ -41,10 +42,16 @@ class PageParser(HTMLParser):
             self.descriptions += 1
         elif tag == "meta" and attributes.get("name") == "robots":
             self.robots += 1
+            self.noindex = "noindex" in re.split(r"[,\s]+", (attributes.get("content") or "").lower())
         elif tag == "link" and attributes.get("rel") == "canonical":
             href = attributes.get("href")
             if href:
                 self.canonicals.append(href)
+
+        if tag == "meta" and (attributes.get("http-equiv") or "").lower() == "refresh":
+            match = re.search(r"url\s*=\s*([^;]+)", attributes.get("content") or "", re.IGNORECASE)
+            if match:
+                self.local_refs.append(match.group(1).strip())
 
         element_id = attributes.get("id")
         if element_id:
@@ -185,7 +192,12 @@ def validate_sitemap() -> list[str]:
 
     for page in ROOT.glob("*.html"):
         expected = SITE_ORIGIN + ("" if page.name == "index.html" else page.name)
-        if expected not in locations:
+        page_parser = PageParser()
+        page_parser.feed(page.read_text(encoding="utf-8"))
+        if page_parser.noindex:
+            if expected in locations:
+                errors.append(f"sitemap.xml: noindex page listed {expected}")
+        elif expected not in locations:
             errors.append(f"sitemap.xml: missing URL {expected}")
     for item in root.findall(f"{namespace}url"):
         modified = item.findtext(f"{namespace}lastmod")
