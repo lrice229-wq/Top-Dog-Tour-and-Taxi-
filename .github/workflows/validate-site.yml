@@ -16,3 +16,5 @@ jobs:
         run: python3 scripts/validate_site.py
       - name: Verify analytics event privacy
         run: node scripts/test_analytics.cjs
+      - name: Check booking links and tour text
+        run: node scripts/test_booking_links.cjs

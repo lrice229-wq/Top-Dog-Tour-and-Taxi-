@@ -99,7 +99,7 @@
   </div>
 <nav class="site-tabs" aria-label="Services" data-aria-label-es="Servicios"><a href="airport.html" data-en="Airport" data-es="Aeropuerto">Airport</a><a href="private-driver.html" data-en="Private Driver" data-es="Chofer privado">Private Driver</a><a href="weekly-rates.html" data-en="Daily &amp; Weekly" data-es="Día y semana">Daily &amp; Weekly</a><a href="resorts.html" data-en="Resorts" data-es="Hoteles">Resorts</a><a href="tours.html" data-en="Tours" data-es="Excursiones" aria-current="page">Tours</a><a href="cruise-pickup.html" data-en="Cruise Pickup" data-es="Cruceros">Cruise Pickup</a><a href="local-rides.html" data-en="Local Rides" data-es="Viajes locales">Local Rides</a><a href="rates.html" data-en="Rates" data-es="Tarifas">Rates</a><details class="td-more"><summary><span data-en="More" data-es="Más">More</span></summary><div class="td-drop"><a href="index.html" data-en="Home" data-es="Inicio">Home</a><a href="grocery.html" data-en="Grocery Service" data-es="Compras">Grocery Service</a><a href="shore-fishing.html" data-en="Shore Fishing" data-es="Pesca">Shore Fishing</a><a href="cruise-schedule.html" data-en="Cruise Schedule" data-es="Horario de cruceros">Cruise Schedule</a><a href="about.html" data-en="About &amp; Reviews" data-es="Nosotros y reseñas">About &amp; Reviews</a><a href="faq.html" data-en="FAQs" data-es="Preguntas frecuentes">FAQs</a></div></details></nav></div>
 <main id="main">
-<div class="shore-top"><section class="shore-hero"><img src="photos/magens-bay-beach.webp" alt="" fetchpriority="high"><div><small data-en="St. Thomas   /   USVI" data-es="St. Thomas   /   USVI">St. Thomas   /   USVI</small><h1 data-en="Private St. Thomas tours &amp; beach days" data-es="Excursiones y playas en St. Thomas">Private St. Thomas tours &amp; beach days</h1><p data-en="Pick your beaches, scenic overlooks and lunch stops. Your group of up to six sets the pace. Ice and cold water included." data-es="Elija playas, miradores y paradas para almorzar. Su grupo de hasta seis personas marca el ritmo. Incluimos hielo y agua fría.">Pick your beaches, scenic overlooks and lunch stops. Your group of up to six sets the pace. Ice and cold water included.</p><div class="shore-buttons"><a href="request.html?service=tour" class="wave-btn" data-en="Request a ride" data-es="Solicitar viaje">Request a ride</a><a href="sms:+17867199870" class="wave-btn ocean" data-en="Text us" data-es="Enviar SMS">Text us</a></div><small data-en="Base rate $40 per person per hour  ·  Ask about group discounts" data-es="Tarifa base de $40 por persona por hora  ·  Consulte por descuentos para grupos">Base rate $40 per person per hour  ·  Ask about group discounts</small></div></section></div><div class="td-wrap tour-links">
+<div class="shore-top"><section class="shore-hero"><img src="photos/magens-bay-beach.webp" alt="" fetchpriority="high"><div><small data-en="St. Thomas   /   USVI" data-es="St. Thomas   /   USVI">St. Thomas   /   USVI</small><h1 data-en="Private St. Thomas tours &amp; beach days" data-es="Excursiones y playas en St. Thomas">Private St. Thomas tours &amp; beach days</h1><p data-en="Choose beaches, overlooks and meal stops for your group of up to six. Private tours are priced by the hour; ice and cold water are included." data-es="Elija playas, miradores y paradas para comer para su grupo de hasta seis personas. Las excursiones privadas se cobran por hora e incluyen hielo y agua fría.">Choose beaches, overlooks and meal stops for your group of up to six. Private tours are priced by the hour; ice and cold water are included.</p><div class="shore-buttons"><a href="request.html?service=tour" class="wave-btn" data-en="Request a ride" data-es="Solicitar viaje">Request a ride</a><a href="sms:+17867199870" class="wave-btn ocean" data-en="Text us" data-es="Enviar SMS">Text us</a></div><small data-en="Base rate $40 per person per hour  ·  Ask about group discounts" data-es="Tarifa base de $40 por persona por hora  ·  Consulte por descuentos para grupos">Base rate $40 per person per hour  ·  Ask about group discounts</small></div></section></div><div class="td-wrap tour-links">
 <a href="#cruise" class="" data-en="Crown Bay or Havensight pickup" data-es="Recogida en Crown Bay o Havensight">Crown Bay or Havensight pickup</a>
 <a href="weekly-rates.html" class="" data-en="Daily &amp; weekly rates" data-es="Tarifas diarias y semanales">Daily &amp; weekly rates</a>
 <a href="local-rides.html#local-rates" class="" data-en="Local taxis" data-es="Taxis locales">Local taxis</a>
@@ -116,7 +116,7 @@
 </div><div class="result-card">
 <span data-en="Base estimate before group discount" data-es="Estimado base antes del descuento grupal">Base estimate before group discount</span>
 <div aria-live="polite" aria-atomic="true"><strong class="estimate-total" id="tourTotal">$320</strong><p id="tourDetail"></p><p id="tourOffer"></p></div>
-<a id="tourRequest" href="https://wa.me/17867199870" class="td-button td-solid" data-en="Send tour plans on WhatsApp" data-es="Enviar plan por WhatsApp">Send tour plans on WhatsApp</a>
+<a id="tourRequest" href="sms:+17867199870" class="td-button td-solid" data-en="Text your tour plans" data-es="Enviar plan por SMS">Text your tour plans</a>
 </div></div>
 <div id="tour-deposit" class="highlight">
 <h3 data-en="Optional $40 deposit · Save 10% on your tour" data-es="Depósito opcional de $40 · Ahorre el 10% en su excursión">Optional $40 deposit · Save 10% on your tour</h3>
@@ -183,8 +183,8 @@ function goToDeposit(id){let u=document.getElementById(id).value;if(!u){alert(do
         !Number.isInteger(children) || children < 0 || paying < 1 ||
         !Number.isInteger(hours) || hours < 1 || hours > 24) {
       total.textContent = t('Check your trip', 'Revise los datos');
-      detail.textContent = t('Enter 1–6 guests, including at least one paying guest, and whole hours from 1 to 24. For other plans, ask us on WhatsApp.',
-        'Indique de 1 a 6 personas, al menos una de pago, y de 1 a 24 horas completas. Para otros planes, consulte por WhatsApp.');
+      detail.textContent = t('Enter 1–6 guests, including at least one paying guest, and whole hours from 1 to 24. For other plans, text us.',
+        'Indique de 1 a 6 personas, al menos una de pago, y de 1 a 24 horas completas. Para otros planes, envíenos un SMS.');
     } else {
       const price = paying * hours * 40;
       total.textContent = money(price);
@@ -201,7 +201,7 @@ function goToDeposit(id){let u=document.getElementById(id).value;if(!u){alert(do
     }
     message += t('Date and pickup time:   Pickup location:   Stops:   Ship and all-aboard time if cruising: ',
       'Fecha y hora de recogida:   Lugar:   Paradas:   Barco y hora límite de embarque si llega en crucero: ');
-    link.href = 'https://wa.me/17867199870?text=' + encodeURIComponent(message);
+    link.href = 'sms:+17867199870?body=' + encodeURIComponent(message);
   }
   get('tourInputs').addEventListener('input', refresh);
   document.addEventListener('topdog:language', refresh);
