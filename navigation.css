@@ -21,7 +21,13 @@ body.td-page .shore-hero p{max-width:47ch}
 .home-links,.short-foot{padding:18px 8px;font-size:15px;font-weight:bold}
 .home-links a{color:#006c70;text-underline-offset:4px}
 .short-foot{background:#fff;border-top:1px solid #cce0de;font-size:14px;margin:0;gap:15px}
-.short-foot a{text-decoration:none}
+.short-foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;text-align:center}
+.short-foot a:hover,.short-foot a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.short-foot .td-facebook{gap:7px;color:#075b75}
+.td-page .td-facebook img{width:20px;height:20px;flex:none;border-radius:50%;margin:0}
+@media(max-width:540px){
+ .short-foot{display:grid;grid-template-columns:auto auto;gap:0 clamp(12px,5vw,25px);padding-block:10px}
+}
 .directory main,.td-page .shore-info{max-width:850px;width:90%;text-align:center;margin:36px auto 48px;display:block}
 .directory h1,.td-page .shore-info h2{margin:0 auto 24px;letter-spacing:-.035em;font-size:clamp(27px,4.6vw,46px);line-height:1.1}
 .directory .shore-stays{width:100%;margin:0 auto 22px}
