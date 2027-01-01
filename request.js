@@ -19,10 +19,13 @@ if(typeof document!=='undefined')(()=>{
   const t = (en, es) => document.documentElement.lang === 'es' ? es : en;
   const params = new URLSearchParams(location.search);
   const quick = params.get('quote') === 'quick';
-  const controls = [...form.querySelectorAll('input,select')].filter(x => x.id !== 'delivery');
+  const controls = [...form.querySelectorAll('input,select')].filter(x => x.id !== 'company');
   const quickFields = new Set(['from','to','date','count']);
   const astToday = () => new Date(Date.now() - 14400000).toISOString().slice(0,10);
-  const reference = (quick ? 'TQ-' : 'TD-') + crypto.randomUUID().slice(0,8).toUpperCase();
+  const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');
+  const reference = 'TQ-' + newKey().slice(0,8).toUpperCase();
+  const endpoint = 'https://script.google.com/macros/s/AKfycbyDyLzzt0HB62jYv07IEvtyHeb40AOuRGFMr_IwgrpAwd9Td9wtv7-jaCjjJBYgFFS_/exec';
+  let sending = false, receipt = '', lastBody = '', retryKey = '', status = '';
   const service = el('service');
   const preset = params.get('service');
   const stay = params.get('resort');
@@ -47,7 +50,6 @@ if(typeof document!=='undefined')(()=>{
   if (quick) {
     el('pickFull').removeAttribute('aria-current');
     el('pickQuick').setAttribute('aria-current','page');
-    el('editHeading').hidden = true;
     el('count').value = '';
   } else {
     if (['airport','local','driver','tour','cruise','daily','weekly'].includes(preset)) service.value = preset;
@@ -60,39 +62,53 @@ if(typeof document!=='undefined')(()=>{
   }
   function captions(){
     el('requestHeading').textContent = quick ? t('Get a quick quote','Cotización rápida') : t('Request a ride','Solicite un viaje');
-    el('requestIntro').textContent = quick ?
-      t('Tell us where, when and how many. Review your details and send them by text, WhatsApp or email. We’ll reply with a quote before you book.',
-        'Indique la ruta, la fecha y el número de pasajeros. Revise los datos y envíelos por SMS, WhatsApp o correo. Le daremos una cotización antes de reservar.') :
-      t('Use St. Thomas time (AST). Send your request by email or text. We’ll confirm the price and availability before you book. No payment now.',
-        'Use la hora de St. Thomas (AST). Envíe la solicitud por correo o SMS. Confirmaremos el precio y la disponibilidad antes de reservar. No pague ahora.');
-    el('check').textContent = quick ? t('Check your trip','Revise su viaje') : t('Review your request','Revise su solicitud');
-    if (quick) {
-      el('reviewButton').textContent = t('Review quote request','Revisar solicitud de cotización');
-      el('date').closest('label').querySelector('span').textContent = t('Pickup date','Fecha de recogida');
-      el('from').closest('label').querySelector('span').textContent = t('Pickup location','Lugar de recogida');
-      el('to').closest('label').querySelector('span').textContent = t('Destination','Destino');
+    if(quick){
+      el('requestIntro').textContent=t('Enter four details and ask for a price by text, WhatsApp or email.',
+        'Indique cuatro datos y solicite una tarifa por SMS, WhatsApp o correo.');
+      el('check').textContent=t('Check your trip','Revise su viaje');
+      el('from').closest('label').querySelector('span').textContent=t('Pickup location','Lugar de recogida');
+      el('to').closest('label').querySelector('span').textContent=t('Destination','Destino');
     }
-    if (plan && plan.includes(el('to').value)) el('to').value = t(...plan);
+    el('reviewButton').textContent = quick ? t('Review quote request','Revisar solicitud de cotización') :
+      sending ? t('Sending…','Enviando…') : t('Submit booking request','Enviar solicitud de viaje');
+    if(plan && plan.includes(el('to').value)) el('to').value=t(...plan);
   }
-  function refresh(){
+  function announce(state){
+    status=state;
+    const box=el('onlineStatus');
+    const messages={
+      sending:t('Sending to Top Dog…','Enviando a Top Dog…'),
+      invalid:t('Check the trip date, time and contact details, then try again or text us.','Revise la fecha, la hora y los datos de contacto. Intente de nuevo o envíe un SMS.'),
+      busy:t('Online requests are temporarily unavailable. Try again or text us at 786-719-9870.','Las solicitudes en línea no están disponibles por el momento. Intente de nuevo o envíe un SMS al 786-719-9870.'),
+      unknown:t('We couldn’t verify receipt. Retry with the same details, or text 786-719-9870 to check before booking.','No pudimos verificar la recepción. Reintente con los mismos datos o envíe un SMS al 786-719-9870 para consultar.'),
+      text:t('Tap Send in Messages. If it didn’t open, copy your trip and text 786-719-9870.','Pulse Enviar en Mensajes. Si no se abrió, copie los datos y envíelos al 786-719-9870.'),
+      long:t('Shorten your notes or text your trip details.','Acorte las notas o envíe los datos por SMS.')
+    };
+    box.textContent=messages[state] || '';
+    box.hidden=!state;
+    box.dataset.state=state;
+  }
+  function refresh(textOnly = false){
     const type = service.value;
     const round = ['airport','local','driver','cruise'].includes(type) && el('round').value === 'yes';
-    const byText = el('delivery').value === 'sms';
+    const extra = ['local','airport'].includes(type);
+    el('extraLabel').textContent = extra ? t('Optional fare estimate and trip details','Estimación y detalles opcionales') : t('Optional trip details','Detalles opcionales');
     el('contactFields').hidden = quick || !type;
-    el('delivery').disabled = quick || !type;
+    el('tripExtras').hidden = quick || !type;
+    el('textRequest').hidden = quick || !type;
     el('priceNote').hidden = quick || !type;
-    el('reviewButton').hidden = !quick && !type;
+    el('bookingActions').hidden = !quick && !type;
     for(const x of controls){
       const label = x.closest('label');
       const rule = label.dataset.when;
       const visible = !rule || rule.split(' ').includes(type) || (rule === 'return' && round);
       x.disabled = quick ? !quickFields.has(x.id) :
-        (x !== service && (!type || !visible || (x.id === 'email' && byText)));
+        (x !== service && (!type || !visible));
       label.hidden = x.disabled;
       x.setCustomValidity('');
       if(!x.disabled && x.required && x.value && !x.value.trim()) x.setCustomValidity(t('Required','Obligatorio'));
     }
-    const v = Object.fromEntries(controls.filter(x=>!x.disabled).map(x=>[x.id,x.value.trim()]));
+    const v = Object.fromEntries(controls.filter(x=>!x.disabled).map(x=>[x.id,x.value.trim().replace(/\s+/g,' ')]));
     el('date').min = astToday();
     if (quick || !type) return {v,amount:null};
     el('end').min = el('backDate').min = v.date || astToday();
@@ -100,19 +116,114 @@ if(typeof document!=='undefined')(()=>{
     if(Date.parse(when+':00-04:00') <= Date.now()) el('time').setCustomValidity(t('Choose a future pickup.','Elija una hora futura.'));
     if(round && v.backDate+'T'+v.backTime <= when) el('backTime').setCustomValidity(t('Return must follow pickup.','El regreso debe ser posterior.'));
     if(+v.kids >= +v.count) el('kids').setCustomValidity(t('Include at least one paying passenger.','Incluya un pasajero de pago.'));
-    if(v.phone.replace(/\D/g,'').length < 7) el('phone').setCustomValidity(t('Include a phone number with area code.','Incluya el código de área.'));
+    if(!textOnly && (!/^[+0-9() .\-]+$/.test(v.phone) || !/^\d{7,18}$/.test(v.phone.replace(/\D/g,'')))) {
+      el('phone').setCustomValidity(t('Enter a phone number with area code.','Ingrese el teléfono con el código de área.'));
+    }
+    if(!textOnly && v.email && !/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/i.test(v.email)) {
+      el('email').setCustomValidity(t('Enter your complete email address.','Ingrese su correo electrónico completo.'));
+    }
     const amount = rideEstimate(v);
-    el('cost').textContent = amount ? t('Base estimate • $','Estimado base • $')+amount+' USD' : t('Custom quote needed','Cotización personalizada');
+    el('estimateTerms').hidden = !amount;
+    el('cost').textContent = amount ? t('Base estimate • $','Estimado base • $')+amount+' USD' : t('We’ll quote your fare','Le enviaremos una cotización');
     return {v,amount};
   }
-  // The existing inbox importer accepts only a full request sent from the supplied email address.
-  function fullMessage(v,amount,rows) {
-    const category = v.service === 'driver' ? 'local' : v.service;
-    const subject = 'Ride request '+reference+' '+category+' '+v.date;
-    if (v.service === 'driver' && !v.notes) rows.push('Notes: Private driver request.');
-    const body = [subject, 'Language: '+document.documentElement.lang, ...rows,
-      'Base estimate: '+(amount ? 'USD '+amount : 'Quote'), 'End '+reference].join('\n');
-    return {subject,body};
+  // A text opens the device's composer. It sends nothing to the website.
+  function smsLink(body){
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+    return 'sms:+17867199870'+(ios?'&':'?')+'body='+encodeURIComponent(body);
+  }
+  function selection(id){
+    return el(id).selectedOptions[0]?.textContent || '';
+  }
+  function trip(v){
+    let from=v.from, to=v.to;
+    if(v.service==='airport'){
+      const stt=t('STT Airport','Aeropuerto STT');
+      [from,to]=v.direction==='to'?[v.hotel,stt]:[stt,v.hotel];
+    } else if(v.service==='cruise'){
+      from=v.port==='Unknown'?t('Cruise port to be confirmed','Puerto por confirmar'):selection('port');
+    }
+    const detail=[
+      v.flight && t('Flight ','Vuelo ')+v.flight,
+      v.ship && t('Ship ','Barco ')+v.ship,
+      v.aboard && t('All aboard (ship time) ','Todos a bordo (hora del barco) ')+v.aboard,
+      v.end && t('Last day ','Último día ')+v.end,
+      v.bags && t('Bags ','Maletas ')+v.bags,
+      v.grocery && v.grocery!=='None' && selection('grocery'),
+      v.hours && v.hours+' h',
+      v.notes
+    ].filter(Boolean).join(' • ');
+    return {service:v.service,guest:v.guest,phone:v.phone,email:v.email,from,to,
+      when:v.date+' '+v.time,back:v.round==='yes'?v.backDate+' '+v.backTime:'',
+      count:Number(v.count),kids:Number(v.kids),hours:v.hours?Number(v.hours):undefined,
+      detail,lang:document.documentElement.lang==='es'?'es':'en'};
+  }
+  function textMessage(r){
+    return [t('Hi Top Dog, can I request a ride?','Hola, Top Dog. ¿Puedo solicitar un viaje?'),
+      selection('service'),r.from+' → '+r.to,r.when+' AST',
+      r.back && t('Return ','Regreso ')+r.back+' AST',
+      t('Passengers ','Pasajeros ')+r.count+(r.kids?t(' (under 7, ',' (menores de 7, ')+r.kids+')':''),
+      r.detail,r.guest].filter(Boolean).join('\n');
+  }
+  function backup(body){
+    el('fallback').value=body;
+    el('fallback').hidden=true;
+    el('feedback').textContent='';
+    el('backup').hidden=false;
+  }
+  function validate(textOnly){
+    const {v}=refresh(textOnly);
+    // Texting uses the guest's phone. No email or typed phone number is necessary.
+    const skip=textOnly?[el('email'),el('phone')]:[];
+    for(const x of skip)x.disabled=true;
+    if(el('extras').querySelector(':invalid'))el('extras').open=true;
+    const valid=form.reportValidity();
+    for(const x of skip)x.disabled=false;
+    return valid?v:null;
+  }
+  function toggleBusy(busy){
+    sending=busy;
+    form.setAttribute('aria-busy',String(busy));
+    el('reviewButton').disabled=el('textRequest').disabled=busy;
+    for(const part of form.querySelectorAll('#edit > .fields,#tripExtras,#contactFields'))part.inert=busy;
+    captions();
+  }
+  async function submitOnline(r){
+    if(r.detail.length>600){announce('long');return}
+    // Reuse the token for an unchanged retry if the receipt was lost in transit.
+    const content=JSON.stringify(r);
+    if(lastBody!==content){retryKey=newKey();lastBody=content}
+    const payload={...r,form:'ride-v1',company:el('company').value,key:retryKey};
+    toggleBusy(true);
+    announce('sending');
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),25000);
+    let result;
+    try{
+      const response=await fetch(endpoint,{
+        method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        redirect:'follow',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+      });
+      if(response.ok)result=await response.json();
+    }catch{/* No visible receipt means delivery is uncertain. */}
+    finally{clearTimeout(timer);toggleBusy(false)}
+    if(result?.app==='topdog-v1' && result.status==='received' && typeof result.ref==='string' && /^TD-[A-F0-9]{8}$/.test(result.ref)){
+      receipt=result.ref;
+      form.reset();
+      lastBody=retryKey='';
+      el('fallback').value='';
+      form.hidden=true;
+      el('requestIntro').hidden=true;
+      el('receiptNumber').textContent=receipt;
+      el('receipt').hidden=false;
+      el('receiptTitle').focus();
+      form.dispatchEvent(new CustomEvent('topdog:received',{bubbles:true}));
+      return;
+    }
+    const known=result?.app==='topdog-v1' ? result.status : '';
+    announce(known==='invalid'?'invalid':['offline','busy'].includes(known)?'busy':'unknown');
+    backup(textMessage(r));
+    el('onlineStatus').focus();
   }
   function quickMessage(v) {
     const subject = 'Quick quote '+reference+' '+v.date;
@@ -121,62 +232,67 @@ if(typeof document!=='undefined')(()=>{
       t('Date: ','Fecha: ')+v.date, t('Passengers: ','Pasajeros: ')+v.count, reference].join('\n');
     return {subject,body};
   }
-  function show(){
-    const {v,amount} = refresh();
-    const summary = el('summary');
+  function showQuote(v){
+    const summary=el('summary');
     summary.replaceChildren();
-    const rows = [];
-    const names = {date:'Pickup date',time:'Pickup AST',count:'Passengers',kids:'Under 7',
-      zone1:'Origin zone',zone2:'Destination zone',backDate:'Return date',backTime:'Return AST',
-      end:'Last day',aboard:'All aboard (ship time)'};
-    for(const x of controls.filter(x=>!x.disabled && x.value.trim())){
-      const value = x.tagName === 'SELECT' ? x.selectedOptions[0].textContent : x.value.trim().replace(/\s+/g,' ');
+    for(const id of quickFields){
       const dt=document.createElement('dt'), dd=document.createElement('dd');
-      dt.textContent=x.closest('label').querySelector('span').textContent;
-      dd.textContent=value;
+      dt.textContent=el(id).closest('label').querySelector('span').textContent;
+      dd.textContent=v[id];
       summary.append(dt,dd);
-      const key = names[x.id] || x.id[0].toUpperCase()+x.id.slice(1);
-      rows.push(key+': '+(x.id==='notes' && v.service==='driver' ? 'Private driver request. ' : '')+value);
     }
-    const {subject,body} = quick ? quickMessage(v) : fullMessage(v,amount,rows);
-    const encoded = encodeURIComponent(body);
-    const useEmail = !quick && el('delivery').value === 'email';
-    el('mail').hidden = el('contactAddress').hidden = !quick && !useEmail;
-    el('mail').className='td-button '+(useEmail?'td-solid':'td-outline');
-    el('sms').hidden=useEmail;
-    el('whatsapp').hidden=!quick;
-    el('sendHint').textContent = useEmail ?
-      t('Open your email app and tap Send using the address you entered. We’ll review your request and reply.',
-        'Abra el correo y pulse Enviar desde la dirección indicada. Revisaremos su solicitud y le responderemos.') :
-      t('Tap Send in your messaging app to reach us. Your ride is booked only after you accept the fare and we confirm.',
-        'Pulse Enviar en su aplicación. El viaje solo se reserva cuando usted acepta la tarifa y la confirmamos.');
+    const {subject,body}=quickMessage(v);
+    const encoded=encodeURIComponent(body);
+    el('sendHint').textContent=t('Choose how to reach us, then tap Send in your app. A quote does not reserve a ride.',
+      'Elija cómo comunicarse y pulse Enviar en su aplicación. La cotización no reserva un viaje.');
     el('mail').href='mailto:topdogtaxiandtoursstt@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encoded;
-    el('sms').href='sms:+17867199870?body='+encoded;
-    // Keep the guest's route out of link URLs picked up by outbound click trackers.
-    if (quick) el('whatsapp').onclick = () => window.open('https://wa.me/17867199870?text='+encoded, '_blank', 'noopener,noreferrer');
-    el('fallback').value=body;
-    el('fallback').hidden=true;
-    el('feedback').textContent='';
+    el('sms').href=smsLink(body);
+    el('whatsapp').onclick=()=>window.open('https://wa.me/17867199870?text='+encoded,'_blank','noopener,noreferrer');
+    backup(body);
     el('edit').hidden=true;
     el('review').hidden=el('send').hidden=false;
   }
   service.addEventListener('change',()=>{
-    if (plan && service.value!=='tour' && plan.includes(el('to').value)) el('to').value='';
+    if(plan && service.value!=='tour' && plan.includes(el('to').value))el('to').value='';
+    if(preset==='tour' && service.value==='tour' && plan && !el('to').value)el('to').value=t(...plan);
   });
-  form.addEventListener('input',refresh);
-  form.addEventListener('change',refresh);
+  function changed(){
+    if(sending || receipt)return;
+    announce('');
+    el('backup').hidden=true;
+    el('fallback').value='';
+    refresh();
+  }
+  form.addEventListener('input',changed);
+  form.addEventListener('change',changed);
   form.addEventListener('submit',event=>{
     event.preventDefault();
-    refresh();
-    if (!form.reportValidity() || el('edit').hidden) return;
-    show();
-    el('check').focus();
-    form.dispatchEvent(new CustomEvent('topdog:reviewed',{bubbles:true}));
+    if(sending || receipt || el('edit').hidden)return;
+    const v=validate(false);
+    if(!v)return;
+    if(quick){
+      showQuote(v);
+      el('check').focus();
+      form.dispatchEvent(new CustomEvent('topdog:reviewed',{bubbles:true}));
+    }else{
+      el('backup').hidden=true;
+      submitOnline(trip(v));
+    }
   });
+  el('textRequest').onclick=()=>{
+    if(quick || sending || receipt)return;
+    const v=validate(true);
+    if(!v)return;
+    const body=textMessage(trip(v));
+    backup(body);
+    announce('text');
+    form.dispatchEvent(new CustomEvent('topdog:text',{bubbles:true}));
+    location.href=smsLink(body);
+  };
   el('change').onclick=()=>{
     el('edit').hidden=false;
-    el('review').hidden=el('send').hidden=true;
-    el(quick?'from':'service').focus();
+    el('review').hidden=el('send').hidden=el('backup').hidden=true;
+    el('from').focus();
   };
   el('copy').onclick=async()=>{
     try{
@@ -189,9 +305,12 @@ if(typeof document!=='undefined')(()=>{
     }
   };
   document.addEventListener('topdog:language',()=>{
+    if(receipt)return;
     captions();
-    if (el('edit').hidden) show();
-    else refresh();
+    announce(status);
+    const {v}=refresh();
+    if(quick && el('edit').hidden)showQuote(v);
+    else if(!el('backup').hidden)backup(textMessage(trip(v)));
   });
   captions();
   refresh();

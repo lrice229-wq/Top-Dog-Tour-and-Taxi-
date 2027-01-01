@@ -46,7 +46,7 @@
   document.head.appendChild(script);
 
   // Only constant labels and coarse journey stages enter this event stream.
-  // A click opens a contact app. Actual requests and approvals are counted privately.
+  // Direct receipts are counted separately from contact clicks. Approvals stay private.
   const record = (name, area, details = {}) => gtag('event', name, {
     send_to: measurementId,
     page_location: pageLocation,
@@ -73,6 +73,15 @@
     form.addEventListener('topdog:reviewed', () => {
       if (!reviewed) record(flow + '_review', 'main');
       reviewed = true;
+    });
+    form.addEventListener('topdog:received', () => {
+      contacted = true;
+      record('request_received', 'main');
+    });
+    form.addEventListener('topdog:text', () => {
+      contacted = true;
+      record('sms_click','main');
+      record('request_contact','main',{contact_method:'sms'});
     });
     window.addEventListener('pagehide', () => {
       if (!started || contacted || reportedExit) return;

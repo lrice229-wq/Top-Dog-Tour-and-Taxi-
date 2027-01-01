@@ -3,7 +3,7 @@
 .ride h1,.ride h2{font:400 clamp(37px,6vw,56px)/1.1 var(--td-serif);letter-spacing:-.035em;margin:10px 0}
 .ride h2{font-size:28px;margin:24px 0 16px}
 .ride form{background:#fff;padding:clamp(16px,4vw,32px);border:1px solid var(--td-rule);border-radius:20px}
-.ride form h2:first-child{margin-top:0}
+.ride #contactFields h2{margin-top:22px}
 .ride .fields,.ride dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .ride label{display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;gap:5px;font-size:15px;min-width:0}
 .ride :is(input,select,textarea){width:100%;min-width:0;max-width:100%;font:400 16px var(--td-type);background:white;color:var(--td-dark);border:1px solid #759d96;border-radius:10px;min-height:48px;padding:10px}
@@ -38,3 +38,40 @@
 }
 
 .ride [hidden]{display:none!important}
+
+.ride .request-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.ride .request-title h1{font-size:clamp(29px,6vw,50px);margin:0}
+.ride .request-title #directText{margin:0;white-space:nowrap;border-color:var(--td-teal);background:var(--td-water);padding:11px 18px;min-height:44px}
+.ride .request-title #directText:hover{background:var(--td-dark);color:#fff}
+.ride .request-paths{margin:12px 0 18px}
+.ride #requestIntro{margin:10px 0 18px}
+.ride #tripExtras{margin-top:16px}
+.ride #extras{border-block:1px solid var(--td-rule);padding:0 1px;margin-top:12px}
+.ride #extras summary{cursor:pointer;font-weight:700;color:var(--td-teal);padding:13px 0}
+.ride #extras[open]{padding-bottom:16px}
+.ride .fields label:has(#email),.ride .fields label:has(#area){grid-column:1/-1}
+.ride #bookingActions{margin-top:18px}
+.ride #bookingActions .td-button{flex:1 1 auto}
+.ride button.td-outline{background:white}
+.ride #onlineStatus{padding:13px 16px;background:#fff2e0;border-left:4px solid var(--td-coral);border-radius:6px;font-weight:700}
+.ride #onlineStatus:is([data-state="sending"],[data-state="text"]){background:var(--td-water);border-color:var(--td-teal)}
+.ride #receipt{margin:18px 0;padding:24px;border-radius:18px;background:var(--td-water);border:1px solid var(--td-rule)}
+.ride #receipt h2{margin:0 0 10px}
+.ride #receiptNumber{font-size:22px;letter-spacing:.04em}
+.ride #backup{margin-top:10px}
+.ride #contactAddress{margin-top:18px}
+.ride #directText,.ride #bookingActions .td-button{line-height:1.2}
+.ride [id]{scroll-margin-top:18px}
+@media(max-width:540px){
+  .td-page .ride #directText{width:auto;font-size:15px;padding:10px 14px}
+  .ride .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .ride .fields label{grid-column:1/-1}
+  .ride .fields label:has(:is(#date,#time,#backDate,#backTime,#count,#kids)){grid-column:auto;font-size:14px}
+  .ride :is(input[type="date"],input[type="time"]){padding:7px 5px}
+  .ride #bookingActions .td-button{flex-basis:100%}
+  .ride .request-title h1{font-size:clamp(27px,7.4vw,36px)}
+  .ride .request-paths{margin:8px 0 16px}
+}
+@media(max-width:370px){
+  .ride .fields{grid-template-columns:minmax(0,1fr)}
+}
