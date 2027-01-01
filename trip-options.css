@@ -1,0 +1,49 @@
+/* Existing-site shortcuts, full-stay feature and island tour choices */
+.trip-shortcuts,.stay-feature,.tour-ideas{width:min(91%,1120px);margin-inline:auto}
+.trip-shortcuts,.idea-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 30px}
+.trip-shortcuts{padding:12px 0 18px}
+.trip-shortcuts a,.idea-actions a:not(.wave-btn),.plan-grid a,.td-fare-shortcut a{
+  display:inline-flex;align-items:center;min-height:46px;gap:.55em;font-weight:700;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:#00656a
+}
+.trip-shortcuts a::after,.plan-grid a::after,.td-fare-shortcut a::after{content:"→";font-size:1.2em;line-height:1}
+.trip-shortcuts a:hover,.plan-grid a:hover,.idea-actions a:not(.wave-btn):hover,.td-fare-shortcut a:hover{color:#a53722}
+.stay-feature{display:grid;grid-template-columns:1fr 1.1fr;align-items:stretch;background:#e3f4f3;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.stay-feature picture{position:relative;min-height:290px}
+.stay-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stay-feature>div{padding:clamp(24px,4vw,54px)}
+.plan-kicker{font-size:13px;color:#00656a;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.stay-feature h2,.tour-ideas h2{font:700 clamp(30px,3.1vw,46px)/1.08 var(--td-type);letter-spacing:-.04em;color:var(--td-ink);margin:10px 0 14px;text-wrap:balance}
+.stay-feature p{margin:10px 0}
+.stay-feature .wave-btn{margin-top:12px}
+.tour-ideas{padding:clamp(20px,3.5vw,50px) 0 6px}
+.tour-ideas>p{max-width:68ch;margin:0 0 22px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.plan-grid article{display:flex;flex-direction:column;align-items:flex-start}
+.plan-grid img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-radius:15px}
+.plan-grid h3{color:var(--td-dark);font:700 clamp(20px,2vw,25px)/1.15 var(--td-type);letter-spacing:-.025em;margin:18px 0 8px}
+.plan-grid p{margin:0 0 5px;color:var(--td-text)}
+.plan-grid a{margin-top:auto}
+.idea-actions{margin-top:20px;border-top:1px solid var(--td-rule);padding-top:22px}
+.td-fare-shortcut{text-align:center;padding:9px 5%;margin:0;background:var(--td-water);color:var(--td-dark)}
+.fare-examples{padding:14px 16px;background:var(--td-water);border-radius:12px;margin-block:16px}
+.fare-examples h2{font:700 18px/1.3 var(--td-type);margin:0 0 9px}
+.fare-examples ul{list-style:none;margin:0;padding:0}
+.fare-examples li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0;line-height:1.35}
+.fare-examples li+li{border-top:1px solid #bcdad8}
+.fare-examples span{min-width:0}
+.fare-examples strong{color:var(--td-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+body.td-page-tours .shore-buttons a[href="#itineraries"]::before{display:none}
+@media(max-width:760px){
+  .trip-shortcuts{column-gap:18px;font-size:15px;padding-block:6px 12px}
+  .trip-shortcuts a::after{display:none}
+  .trip-shortcuts a:first-child{flex-basis:100%;justify-content:center;font-size:17px}
+  .stay-feature,.plan-grid{grid-template-columns:1fr}
+  .stay-feature picture{min-height:0;aspect-ratio:2.25}
+  .stay-feature>div{padding:22px}
+  .plan-grid{gap:16px}
+  .plan-grid h3{margin-top:12px}
+  .plan-grid img{aspect-ratio:2.25}
+  .plan-grid p{font-size:15px}
+  .td-fare-shortcut a{font-size:15px}
+}

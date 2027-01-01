@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+if (location.protocol === 'http:' && ['topdogtourandtaxi.com','www.topdogtourandtaxi.com'].includes(location.hostname)) {
+  location.replace('https://topdogtourandtaxi.com' + location.pathname + location.search + location.hash);
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-es="Taxi y tarifas del aeropuerto de St. Thomas | Top Dog">Cyril E. King Airport Taxi Rates | St. Thomas (STT)</title>
 <meta name="description" content="Check taxi fares from Cyril E. King Airport (STT) to Red Hook, hotels and beaches in St. Thomas. Estimate a round trip or request a group quote.">
@@ -152,6 +157,7 @@
 <main id="main">
 <div class="shore-top"><section class="shore-hero "><img src="photos/st-thomas-airport.webp" alt="" fetchpriority="high"><div><small data-en="St. Thomas   /   USVI" data-es="St. Thomas   /   USVI">St. Thomas   /   USVI</small><h1 data-en="St. Thomas airport taxi service" data-es="Taxi desde y hacia el aeropuerto de St. Thomas">St. Thomas airport taxi service</h1><p data-en="We’ll meet you at Cyril E. King Airport or pick you up for your flight home. For a hotel, villa or the Red Hook ferry, start with a fare estimate below." data-es="Le esperamos en el aeropuerto Cyril E. King o le recogemos para su vuelo de regreso. Calcule su tarifa para un hotel, una villa o el ferry de Red Hook.">We’ll meet you at Cyril E. King Airport or pick you up for your flight home. For a hotel, villa or the Red Hook ferry, start with a fare estimate below.</p><div class="shore-buttons"><a href="request.html?service=airport" class="wave-btn" data-en="Request a ride" data-es="Solicitar viaje">Request a ride</a><a href="sms:+17867199870" class="wave-btn ocean" data-en="Text us" data-es="Enviar SMS">Text us</a></div></div></section></div><div class="td-content"><section id="estimate"><div class="container"><h2 data-en="Estimate your airport ride" data-es="Calcule su traslado">Estimate your airport ride</h2>
 <p class="section-note" data-en="Count everyone, including children under 7 who ride free. Groups of 1 to 3 can see a one-way or round-trip total." data-es="Cuente a todos, incluidos los menores de 7 años que viajan gratis. Los grupos de 1 a 3 pueden ver el total de ida o de ida y vuelta.">Count everyone, including children under 7 who ride free. Groups of 1 to 3 can see a one-way or round-trip total.</p>
+<p><a href="price-calculator.html" data-en="Open the airport fare calculator" data-es="Abrir la calculadora de traslados">Open the airport fare calculator</a></p>
 <p class="td-ride-links"><a href="#fares" data-en="Compare all airport fares" data-es="Comparar todas las tarifas">Compare all airport fares</a></p>
 <div class="form-grid"><div class="card">
 <fieldset class="airport-trip">
@@ -250,11 +256,11 @@
 </div></div></section></details></div>
 </main>
 <footer class="short-foot"><a href="index.html" data-en="Top Dog Tour &amp; Taxi" data-es="Top Dog Tour &amp; Taxi">Top Dog Tour &amp; Taxi</a><a href="tel:+17867199870">786-719-9870</a><a href="privacy.html" data-en="Privacy" data-es="Privacidad">Privacy</a></footer><nav class="td-dock"><a href="request.html?service=airport" class="wave-btn" data-en="Request a ride" data-es="Solicitar viaje">Request a ride</a><a href="sms:+17867199870" class="wave-btn ocean" data-en="Text us" data-es="Enviar SMS">Text us</a></nav><script src="coast.js?v=8" defer></script>
-<script src="analytics.js?v=ga4-20261229" defer></script>
+<script src="analytics.js?v=ga4-20261231" defer></script>
 <script>
 
 function goToDeposit(id){if(document.getElementById('depositPanel').hidden)return;let u=document.getElementById(id).value;if(!u){alert(document.documentElement.lang==='es'?'Elija un método de depósito.':'Choose a deposit method.');return}window.open(u,'_blank')}
 </script>
-<script src="airport-quote.js?v=6"></script>
+<script src="airport-quote.js?v=7"></script>
 </body>
 </html>

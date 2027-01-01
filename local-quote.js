@@ -31,6 +31,7 @@
     const route = pickup.selectedOptions[0].text + ' → ' + drop.selectedOptions[0].text;
     const group = t('Passengers', 'Pasajeros') + ' ' + count + ' · ' + t('Under 7', 'Menores de 7') + ' ' + free;
     const custom = !rate || count > 6 || !paying;
+    action.dataset.result = custom ? 'custom' : 'estimate';
     if (custom) {
       total.textContent = t('Custom quote', 'Cotización personalizada');
       note.textContent = t('Send your pickup address, destination and group details so we can confirm the ride and fare.',

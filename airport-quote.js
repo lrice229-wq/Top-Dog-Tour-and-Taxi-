@@ -11,6 +11,12 @@
   const note = byId('estimateNote') || byId('breakdown') || byId('details');
   const action = byId('bookEstimate');
   const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
+  // Only select a route that the calculator explicitly offers.
+  const preset = new URLSearchParams(location.search).get('route');
+  if (preset) {
+    const option = Array.from(area.options).find(item => item.dataset.route === preset);
+    if (option) option.selected = true;
+  }
   const customFrom = 4;
   const minimumFare = 40;
   const depositRate = 0.20;
@@ -30,6 +36,7 @@
     const validCount = Number.isSafeInteger(count) && count > 0;
     const validFree = Number.isSafeInteger(free) && free >= 0 && free <= count;
     const custom = group || addressNeeded || free === count;
+    action.dataset.result = custom ? 'custom' : 'estimate';
     const canEstimate = validCount && validFree && !custom;
     // Use the full trip fare before discount. Free children count for group size only.
     const paying = count - free;
