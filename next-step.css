@@ -1,0 +1,57 @@
+/* Make the next step visible without changing the booking flow. */
+.td-page .td-next-step {
+  background: #e3f4f3;
+  border-bottom: 1px solid #c7e1de;
+  color: #103e46;
+}
+.td-next-step .td-next-wrap {
+  width: min(92%, 1216px);
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.td-next-step p {
+  margin: 0;
+  font: 700 15px/1.4 var(--td-type);
+}
+.td-next-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+.td-page .td-next-actions a {
+  min-height: 46px;
+  padding: 10px 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #07575c;
+  border-radius: 26px;
+  color: #07575c;
+  background: #fff;
+  font: 700 15px/1.2 var(--td-type);
+  text-align: center;
+  text-decoration: none;
+}
+.td-page .td-next-actions .td-next-primary {
+  border-color: #a72f1c;
+  background: #a72f1c;
+  color: #fff;
+}
+.td-page .td-next-actions a:hover { filter: brightness(.92); }
+@media (max-width: 680px) {
+  .td-next-step .td-next-wrap { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
+  .td-next-step p { flex-basis: 100%; font-size: 14px; }
+  .td-next-actions { width: 100%; }
+  .td-next-actions a { flex: 1 1 0; }
+}
+/* Make room for the fixed mobile actions, including on compact pages. */
+@media (max-width: 760px) {
+  body.td-page:not(.td-page-request) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
